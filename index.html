@@ -78,9 +78,6 @@
 
                     <!-- Signed-in User Controls -->
                     <div id="auth-user-controls" class="hidden items-center gap-2">
-                        <button type="button" id="verify-email-badge" onclick="resendVerificationEmail()" class="hidden items-center gap-1 text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-full">
-                            <i class="fa-solid fa-envelope"></i> Verify
-                        </button>
                         <button type="button" onclick="openCandidateProfileModal()" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 transition">
                             <span id="user-avatar-initial" class="w-7 h-7 rounded-full bg-[#00A8D6] text-white text-xs font-extrabold flex items-center justify-center">U</span>
                             <span id="user-display-name" class="hidden sm:inline text-sm font-bold text-[#0F294A]">Candidate</span>
@@ -390,16 +387,6 @@
             </div>
             <div class="p-6">
                 <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold"></div>
-                <div class="space-y-2.5 mb-4">
-                    <button type="button" onclick="handleCandidateGoogleAuth()" class="w-full flex items-center justify-center gap-2.5 border border-slate-300 hover:bg-slate-50 rounded-xl py-2.5 text-sm font-bold text-slate-800 transition">
-                        <i class="fa-brands fa-google text-rose-500"></i> Continue with Google
-                    </button>
-                </div>
-                <div class="flex items-center gap-3 text-[11px] font-bold text-slate-400 mb-4">
-                    <div class="h-px bg-slate-200 flex-1"></div>
-                    <span>or continue with email</span>
-                    <div class="h-px bg-slate-200 flex-1"></div>
-                </div>
                 <form id="signin-form" onsubmit="handleSignIn(event)" class="space-y-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Email address</label>
@@ -408,7 +395,7 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
                         <div class="relative">
-                            <input type="password" id="signin-password" required placeholder="Enter password" class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:border-[#00A8D6] outline-none">
+                            <input type="password" id="signin-password" required maxlength="128" placeholder="Enter password" class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:border-[#00A8D6] outline-none">
                             <button type="button" onclick="togglePasswordVisibility('signin-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
                                 <i class="fa-solid fa-eye"></i>
                             </button>
@@ -429,7 +416,7 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
                         <div class="relative">
-                            <input type="password" id="signup-password" oninput="updatePasswordStrength(this.value)" required minlength="6" placeholder="Create password" class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:border-[#00A8D6] outline-none">
+                            <input type="password" id="signup-password" oninput="updatePasswordStrength(this.value)" required minlength="8" maxlength="128" placeholder="Create password" class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:border-[#00A8D6] outline-none">
                             <button type="button" onclick="togglePasswordVisibility('signup-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
                                 <i class="fa-solid fa-eye"></i>
                             </button>
@@ -442,33 +429,6 @@
                     <button type="submit" class="w-full bg-[#0F294A] hover:bg-[#183d6e] text-white font-bold py-3 rounded-xl text-sm transition">Create Account</button>
                 </form>
 
-                <!-- Step 2: 6-Digit Confirmation Code (Sign In & Create Account) -->
-                <form id="auth-code-form" onsubmit="handleCandidateCodeSubmit(event)" class="hidden space-y-4">
-                    <div class="flex flex-col items-center text-center space-y-1.5">
-                        <div class="w-11 h-11 rounded-2xl bg-cyan-50 text-[#00A8D6] flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h3 id="auth-code-heading" class="text-base font-extrabold text-[#0F294A]">Enter confirmation code</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            We sent a 6-digit security code to <strong id="auth-code-email-display" class="text-[#0F294A]"></strong>.
-                        </p>
-                        <button type="button" onclick="backToCandidateAuthForm()" class="text-xs font-bold text-[#00A8D6] hover:underline">
-                            Back
-                        </button>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">6-digit code <span class="text-rose-500">*</span></label>
-                        <input type="text" id="cand-verify-code" inputmode="numeric" maxlength="6" required placeholder="000000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm tracking-widest font-bold text-center focus:border-[#00A8D6] outline-none">
-                        <p id="cand-code-error" class="hidden text-xs font-semibold text-rose-600 mt-1.5 flex items-center gap-1.5">
-                            <i class="fa-solid fa-circle-exclamation"></i> Invalid code. Please try again.
-                        </p>
-                    </div>
-                    <div class="flex items-center justify-between text-xs text-slate-500">
-                        <span>Didn't receive your code?</span>
-                        <button type="button" onclick="resendCandidateCode()" class="font-bold text-[#00A8D6] hover:underline">Send new code</button>
-                    </div>
-                    <button type="submit" class="w-full bg-[#0F294A] hover:bg-[#183d6e] text-white font-bold py-3 rounded-xl text-sm transition">Verify &amp; Continue</button>
-                </form>
             </div>
         </div>
     </div>
@@ -683,95 +643,6 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- MODAL: EMPLOYER ACCOUNT SIGN IN / 6-DIGIT VERIFICATION CODE         -->
-    <!-- =================================================================== -->
-    <div id="employer-auth-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/60">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-                <span class="font-extrabold text-base tracking-tight text-[#0F294A]">RemotePath <span class="text-[#00A8D6] text-xs font-semibold">for Employers</span></span>
-                <button type="button" onclick="closeModal('employer-auth-modal')" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Step 1: Social or Work Email -->
-            <div id="emp-auth-step-1" class="p-6 space-y-4">
-                <div>
-                    <h2 id="emp-auth-heading" class="text-lg font-extrabold text-[#0F294A] leading-snug">Create an employer account or sign in to post jobs.</h2>
-                    <p class="text-xs text-slate-500 mt-1">By continuing, you agree to RemotePath's terms and privacy policy.</p>
-                </div>
-
-                <div class="space-y-2.5">
-                    <button type="button" onclick="handleEmployerSocialAuth('Google')" class="w-full flex items-center justify-center gap-2.5 border border-slate-300 hover:bg-slate-50 rounded-xl py-2.5 text-sm font-bold text-slate-800 transition">
-                        <i class="fa-brands fa-google text-rose-500"></i> Continue with Google
-                    </button>
-                    <button type="button" onclick="handleEmployerSocialAuth('Apple')" class="w-full flex items-center justify-center gap-2.5 border border-slate-300 hover:bg-slate-50 rounded-xl py-2.5 text-sm font-bold text-slate-800 transition">
-                        <i class="fa-brands fa-apple text-slate-900"></i> Continue with Apple
-                    </button>
-                </div>
-
-                <div class="flex items-center gap-3 text-[11px] font-bold text-slate-400">
-                    <div class="h-px bg-slate-200 flex-1"></div>
-                    <span>or</span>
-                    <div class="h-px bg-slate-200 flex-1"></div>
-                </div>
-
-                <form onsubmit="handleEmployerEmailContinue(event)" class="space-y-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Work Email address <span class="text-rose-500">*</span></label>
-                        <input type="email" id="emp-auth-email" required placeholder="hiring@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#00A8D6] outline-none">
-                    </div>
-                    <button type="submit" class="w-full bg-[#0F294A] hover:bg-[#183d6e] text-white font-bold py-3 rounded-xl text-sm transition">
-                        Continue
-                    </button>
-                </form>
-
-                <button type="button" onclick="switchEmployerToJobSeeker()" class="block w-full text-center text-xs font-bold text-[#00A8D6] hover:underline pt-1">
-                    Wait, I am a job seeker
-                </button>
-            </div>
-
-            <!-- Step 2: 6-Digit Email Verification Code -->
-            <form id="emp-auth-step-2" onsubmit="handleEmployerAccountSubmit(event)" class="hidden p-6 space-y-4">
-                <div class="flex flex-col items-center text-center space-y-2">
-                    <div class="w-12 h-12 rounded-2xl bg-cyan-50 text-[#00A8D6] flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-envelope-open-text"></i>
-                    </div>
-                    <h2 class="text-lg font-extrabold text-[#0F294A]">Create an employer account</h2>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        We sent a code to <strong id="emp-auth-email-display" class="text-[#0F294A]"></strong>. This code will expire after 10 minutes.
-                    </p>
-                    <button type="button" onclick="backToEmployerEmailStep()" class="text-xs font-bold text-[#00A8D6] hover:underline">
-                        Use a different email
-                    </button>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Enter code <span class="text-rose-500">*</span></label>
-                    <input type="text" id="emp-verify-code" inputmode="numeric" maxlength="6" required placeholder="6-digit code" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm tracking-widest font-bold text-center focus:border-[#00A8D6] outline-none">
-                    <p id="emp-code-error" class="hidden text-xs font-semibold text-rose-600 mt-1.5 flex items-center gap-1.5">
-                        <i class="fa-solid fa-circle-exclamation"></i> Something went wrong. Try again.
-                    </p>
-                </div>
-
-                <div class="flex items-center justify-between text-xs text-slate-500">
-                    <span>Didn't receive your code?</span>
-                    <button type="button" onclick="resendEmployerCode()" class="font-bold text-[#00A8D6] hover:underline">Send new code</button>
-                </div>
-
-                <div class="flex flex-col gap-2 pt-1">
-                    <button type="submit" class="w-full bg-[#0F294A] hover:bg-[#183d6e] text-white font-bold py-3 rounded-xl text-sm transition">
-                        Create account
-                    </button>
-                    <button type="button" onclick="switchEmployerToJobSeeker()" class="text-xs font-bold text-[#00A8D6] hover:underline py-1">
-                        Wait, I am a job seeker
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- =================================================================== -->
     <!-- MODAL: EMPLOYER PROFILE                                             -->
     <!-- =================================================================== -->
     <div id="employer-profile-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/60">
@@ -798,7 +669,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Work Email</label>
-                    <input type="email" id="emp-prof-email" required placeholder="hiring@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#00A8D6] outline-none">
+                    <input type="email" id="emp-prof-email" required readonly class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#00A8D6] outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Company Website</label>
@@ -865,21 +736,17 @@
         // -----------------------------------------------------------------
         // 1. STATE & SEED DATA
         // -----------------------------------------------------------------
-        const ADMIN_PASSCODE = "admin123";
         const EMPLOYER_AUTH_ENDPOINT = "/api/employers/authorization";
         let supportEmailAddress = "support@remotepath.io";
-        let isRecruiterUnlocked = false;
         let currentCategory = "all";
         let currentSort = "newest";
         let savedOnlyFilter = false;
         let activeJobId = null;
 
-        let currentUser = JSON.parse(localStorage.getItem("rp_user") || "null");
-        let pendingCandidateAuth = null;
-        let pendingCandidateCode = "";
+        let currentUser = null;
         let employerAccount = JSON.parse(localStorage.getItem("rp_employer") || "null");
-        let pendingEmployerEmail = "";
-        let pendingEmployerCode = "";
+        let pendingEmployerAuth = false;
+        let employerAuthorization = null;
         let savedJobs = JSON.parse(localStorage.getItem("rp_saved_jobs") || "[]");
         let candidateProfile = JSON.parse(localStorage.getItem("rp_profile") || "{}");
         let applications = JSON.parse(localStorage.getItem("rp_applications") || "[]");
@@ -1078,7 +945,6 @@
 
         function closeAllTopOverlays() {
             const modals = [
-                "employer-auth-modal",
                 "employer-profile-modal",
                 "recruiter-dashboard-modal",
                 "recruiter-auth-modal",
@@ -1483,9 +1349,10 @@
         }
 
         // -----------------------------------------------------------------
-        // 7. CANDIDATE AUTH (SIGN IN / CREATE ACCOUNT / VERIFY)
+        // 7. EMAIL/PASSWORD AUTHENTICATION
         // -----------------------------------------------------------------
         function openAuthModal(tab = "signin") {
+            pendingEmployerAuth = false;
             switchAuthTab(tab);
             openModal("auth-modal");
         }
@@ -1494,7 +1361,6 @@
             const isSignIn = tab === "signin";
             document.getElementById("signin-form").classList.toggle("hidden", !isSignIn);
             document.getElementById("signup-form").classList.toggle("hidden", isSignIn);
-            document.getElementById("auth-code-form")?.classList.add("hidden");
             document.getElementById("auth-modal-title").textContent = isSignIn ? "Sign in to RemotePath" : "Create your RemotePath account";
             document.getElementById("tab-signin").className = isSignIn
                 ? "py-3 text-[#0F294A] border-b-2 border-[#00A8D6] bg-cyan-50/30"
@@ -1502,68 +1368,90 @@
             document.getElementById("tab-signup").className = !isSignIn
                 ? "py-3 text-[#0F294A] border-b-2 border-[#00A8D6] bg-cyan-50/30"
                 : "py-3 text-slate-500 hover:text-[#0F294A]";
-            document.getElementById("auth-alert")?.classList.add("hidden");
-        }
-        function openCandidateCodeStep(mode, name, email) {
-            pendingCandidateAuth = { mode, name, email };
-            pendingCandidateCode = String(Math.floor(100000 + Math.random() * 900000));
-            document.getElementById("signin-form")?.classList.add("hidden");
-            document.getElementById("signup-form")?.classList.add("hidden");
-            document.getElementById("auth-code-form")?.classList.remove("hidden");
-            document.getElementById("auth-code-heading").textContent = mode === "signup" ? "Confirm your new account" : "Verify your sign-in";
-            document.getElementById("auth-code-email-display").textContent = email;
-            document.getElementById("cand-verify-code").value = "";
-            document.getElementById("cand-code-error")?.classList.add("hidden");
-            showToast(`Confirmation code sent to ${email} (Demo code: ${pendingCandidateCode})`, "info");
+            const alert = document.getElementById("auth-alert");
+            alert?.classList.add("hidden");
+            if (alert) alert.textContent = "";
         }
 
-        function backToCandidateAuthForm() {
-            const mode = pendingCandidateAuth?.mode || "signin";
-            switchAuthTab(mode);
+        function showAuthError(message) {
+            const alert = document.getElementById("auth-alert");
+            if (!alert) return;
+            alert.textContent = message;
+            alert.classList.remove("hidden");
+            alert.classList.add("bg-rose-50", "border", "border-rose-200", "text-rose-700");
         }
 
-        function resendCandidateCode() {
-            if (!pendingCandidateAuth?.email) return;
-            pendingCandidateCode = String(Math.floor(100000 + Math.random() * 900000));
-            document.getElementById("cand-code-error")?.classList.add("hidden");
-            showToast(`New code sent to ${pendingCandidateAuth.email} (Demo code: ${pendingCandidateCode})`, "info");
-        }
-
-        function handleCandidateCodeSubmit(e) {
-            e.preventDefault();
-            const entered = (document.getElementById("cand-verify-code")?.value || "").trim();
-            const errEl = document.getElementById("cand-code-error");
-            if (!pendingCandidateCode || entered !== pendingCandidateCode || !pendingCandidateAuth) {
-                errEl?.classList.remove("hidden");
-                return;
+        async function sendAuthRequest(path, payload) {
+            const response = await fetch(path, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            let data;
+            try {
+                data = await response.json();
+            } catch {
+                throw new Error("The authentication service returned an invalid response.");
             }
-            errEl?.classList.add("hidden");
-            currentUser = {
-                name: pendingCandidateAuth.name,
-                email: pendingCandidateAuth.email,
-                verified: true
-            };
-            localStorage.setItem("rp_user", JSON.stringify(currentUser));
-            const wasSignUp = pendingCandidateAuth.mode === "signup";
-            pendingCandidateAuth = null;
-            pendingCandidateCode = "";
+            if (!response.ok) throw new Error(data.error || "Authentication failed. Please try again.");
+            return data;
+        }
+
+        async function handleSignIn(e) {
+            e.preventDefault();
+            try {
+                const result = await sendAuthRequest("/api/auth/login", {
+                    email: document.getElementById("signin-email").value.trim(),
+                    password: document.getElementById("signin-password").value
+                });
+                completeAuth(result.user, `Welcome back, ${result.user.name}!`);
+            } catch (error) {
+                showAuthError(error.message || "Unable to sign in. Please try again.");
+            }
+        }
+
+        async function handleSignUp(e) {
+            e.preventDefault();
+            try {
+                const result = await sendAuthRequest("/api/auth/signup", {
+                    name: document.getElementById("signup-name").value.trim(),
+                    email: document.getElementById("signup-email").value.trim(),
+                    password: document.getElementById("signup-password").value
+                });
+                completeAuth(result.user, `Welcome to RemotePath, ${result.user.name}!`);
+            } catch (error) {
+                showAuthError(error.message || "Unable to create your account. Please try again.");
+            }
+        }
+
+        function completeAuth(user, message) {
+            const employerFlow = pendingEmployerAuth;
+            pendingEmployerAuth = false;
+            employerAuthorization = null;
+            currentUser = user;
+            if (employerAccount?.email?.toLowerCase() !== currentUser.email.toLowerCase()) {
+                employerAccount = null;
+                localStorage.removeItem("rp_employer");
+            }
+            if (employerFlow && !employerAccount) {
+                employerAccount = {
+                    email: currentUser.email,
+                    name: currentUser.name,
+                    company: "",
+                    authorizationStatus: "pending_review",
+                    backendAuthorized: false
+                };
+                localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
+            }
             updateAuthUI();
+            updateEmployerUI();
             closeModal("auth-modal");
-            showToast(wasSignUp ? `Account verified! Welcome, ${currentUser.name}!` : `Welcome back, ${currentUser.name}!`, "success");
-        }
-
-        function handleSignIn(e) {
-            e.preventDefault();
-            const email = document.getElementById("signin-email").value.trim();
-            const name = email.split("@")[0] || "Candidate";
-            openCandidateCodeStep("signin", name, email);
-        }
-
-        function handleSignUp(e) {
-            e.preventDefault();
-            const name = document.getElementById("signup-name").value.trim();
-            const email = document.getElementById("signup-email").value.trim();
-            openCandidateCodeStep("signup", name, email);
+            if (employerFlow) {
+                openEmployerProfileModal();
+                showToast("Sign-in successful. Complete your employer profile; job posting requires backend approval.", "info");
+            } else {
+                showToast(message, "success");
+            }
         }
 
         function updatePasswordStrength(val) {
@@ -1571,7 +1459,7 @@
             const text = document.getElementById("pwd-strength-text");
             if (!bar || !text) return;
             let score = 0;
-            if (val.length >= 6) score++;
+            if (val.length >= 12) score++;
             if (val.length >= 8) score++;
             if (/[0-9]/.test(val) && /[a-zA-Z]/.test(val)) score++;
             if (/[^a-zA-Z0-9]/.test(val)) score++;
@@ -1583,61 +1471,53 @@
             text.textContent = labels[score];
         }
 
-        function handleSignIn(e) {
-            e.preventDefault();
-            const email = document.getElementById("signin-email").value.trim();
-            const name = email.split("@")[0] || "Candidate";
-            currentUser = { name, email, verified: true };
-            localStorage.setItem("rp_user", JSON.stringify(currentUser));
-            updateAuthUI();
-            closeModal("auth-modal");
-            showToast(`Welcome back, ${name}!`, "success");
+        async function handleSignOut() {
+            try {
+                await sendAuthRequest("/api/auth/logout", {});
+                currentUser = null;
+                employerAuthorization = null;
+                candPdfData = null;
+                applyPdfData = null;
+                updateAuthUI();
+                updateEmployerUI();
+                showToast("Signed out.", "info");
+            } catch (error) {
+                showToast(error.message || "Unable to sign out. Please try again.", "error");
+            }
         }
 
-        function handleSignUp(e) {
-            e.preventDefault();
-            const name = document.getElementById("signup-name").value.trim();
-            const email = document.getElementById("signup-email").value.trim();
-            currentUser = { name, email, verified: false };
-            localStorage.setItem("rp_user", JSON.stringify(currentUser));
-            updateAuthUI();
-            closeModal("auth-modal");
-            showToast(`Account created! Confirmation email queued for ${email}.`, "success");
-        }
-
-        function handleSignOut() {
-            currentUser = null;
-            candPdfData = null;
-            applyPdfData = null;
-            localStorage.removeItem("rp_user");
-            updateAuthUI();
-            showToast("Signed out.", "info");
-        }
-
-        function handleCandidateGoogleAuth() {
-            const email = currentUser?.email || "candidate.google@gmail.com";
-            const name = currentUser?.name || "Google User";
-            currentUser = {
-                name,
-                email,
-                provider: "Google",
-                verified: true
-            };
-            localStorage.setItem("rp_user", JSON.stringify(currentUser));
-            updateAuthUI();
-            closeModal("auth-modal");
-            showToast("Signed in with Google!", "success");
-        }
-
-        function resendVerificationEmail() {
-            if (!currentUser) return;
-            showToast(`Verification email sent to ${currentUser.email}.`, "success");
+        async function restoreAuthSession() {
+            try {
+                const response = await fetch("/api/auth/session", { headers: { "Accept": "application/json" } });
+                if (response.status === 401) {
+                    currentUser = null;
+                    employerAuthorization = null;
+                    updateAuthUI();
+                    updateEmployerUI();
+                    return;
+                }
+                if (!response.ok) throw new Error("Unable to check your sign-in session.");
+                const data = await response.json();
+                currentUser = data.user;
+                updateAuthUI();
+                if (employerAccount?.email?.toLowerCase() !== currentUser.email.toLowerCase()) {
+                    employerAccount = null;
+                    localStorage.removeItem("rp_employer");
+                }
+                employerAuthorization = null;
+                updateEmployerUI();
+            } catch (error) {
+                currentUser = null;
+                employerAuthorization = null;
+                updateAuthUI();
+                updateEmployerUI();
+                showToast(error.message || "Unable to connect to the authentication service.", "error");
+            }
         }
 
         function updateAuthUI() {
             const guest = document.getElementById("auth-guest-controls");
             const user = document.getElementById("auth-user-controls");
-            const verifyBadge = document.getElementById("verify-email-badge");
             if (currentUser) {
                 guest?.classList.add("hidden");
                 user?.classList.remove("hidden");
@@ -1647,14 +1527,10 @@
                 const avatarEl = document.getElementById("user-avatar-initial");
                 if (nameEl) nameEl.textContent = displayName;
                 if (avatarEl) avatarEl.textContent = displayName.charAt(0).toUpperCase();
-                verifyBadge?.classList.toggle("hidden", Boolean(currentUser.verified));
-                verifyBadge?.classList.toggle("inline-flex", !currentUser.verified);
             } else {
                 guest?.classList.remove("hidden");
                 user?.classList.add("hidden");
                 user?.classList.remove("flex");
-                verifyBadge?.classList.add("hidden");
-                verifyBadge?.classList.remove("inline-flex");
             }
         }
 
@@ -1662,114 +1538,79 @@
         // 9. EMPLOYER ACCOUNT & RECRUITER ADMIN PORTAL
         // -----------------------------------------------------------------
         function openEmployerAuthModal(mode = "signup") {
-            pendingEmployerEmail = "";
-            pendingEmployerCode = "";
-            const emailInput = document.getElementById("emp-auth-email");
-            const codeInput = document.getElementById("emp-verify-code");
-            const heading = document.getElementById("emp-auth-heading");
-            if (emailInput) emailInput.value = "";
-            if (codeInput) codeInput.value = "";
-            if (heading) {
-                heading.textContent = mode === "signin"
-                    ? "Sign in to your employer account to post jobs."
-                    : "Create an employer account or sign in to post jobs.";
-            }
-            document.getElementById("emp-code-error")?.classList.add("hidden");
-            document.getElementById("emp-auth-step-2")?.classList.add("hidden");
-            document.getElementById("emp-auth-step-1")?.classList.remove("hidden");
-            openModal("employer-auth-modal");
-        }
-
-        function backToEmployerEmailStep() {
-            document.getElementById("emp-auth-step-2")?.classList.add("hidden");
-            document.getElementById("emp-auth-step-1")?.classList.remove("hidden");
-            document.getElementById("emp-code-error")?.classList.add("hidden");
-        }
-
-        function generateEmployerCode() {
-            return String(Math.floor(100000 + Math.random() * 900000));
+            pendingEmployerAuth = true;
+            switchAuthTab(mode === "signin" ? "signin" : "signup");
+            openModal("auth-modal");
         }
 
         function isEmployerBackendAuthorized(account = employerAccount) {
             return Boolean(
-                account &&
-                account.verified === true &&
-                account.backendAuthorized === true &&
-                account.authorizationStatus === "approved"
+                hasAuthenticatedEmployer(account) &&
+                employerAuthorization?.email === account.email &&
+                employerAuthorization.authorized
+            );
+        }
+
+        function hasAuthenticatedEmployer(account = employerAccount) {
+            return Boolean(
+                currentUser &&
+                account?.email &&
+                account.email.toLowerCase() === currentUser.email.toLowerCase()
             );
         }
 
         async function checkEmployerAuthorizationWithBackend(account) {
-            if (!account || !account.email) {
+            if (!hasAuthenticatedEmployer(account)) {
                 return { authorized: false, status: "unauthenticated", token: null };
             }
             try {
-                // Attempt real backend authorization check when hosted behind an API server.
-                const res = await fetch(`${EMPLOYER_AUTH_ENDPOINT}?email=${encodeURIComponent(account.email)}`, {
-                    method: "GET",
-                    headers: {
-                        "Accept": "application/json",
-                        ...(account.authToken ? { "Authorization": `Bearer ${account.authToken}` } : {})
-                    }
+                const res = await fetch(EMPLOYER_AUTH_ENDPOINT, {
+                    headers: { "Accept": "application/json" }
                 });
-                if (res.ok) {
-                    const data = await res.json();
-                    const authorized = Boolean(data?.authorized || data?.status === "approved");
-                    return {
-                        authorized,
-                        status: authorized ? "approved" : (data?.status || "pending"),
-                        token: data?.token || account.authToken || null
-                    };
+                if (!res.ok) {
+                    employerAuthorization = { email: account.email, authorized: false, status: "unavailable" };
+                    return { authorized: false, status: "unavailable", token: null };
                 }
+                const data = await res.json();
+                const authorized = Boolean(data?.authorized || data?.status === "approved");
+                const result = {
+                    authorized,
+                    status: authorized ? "approved" : (data?.status || "pending_review"),
+                    token: null
+                };
+                employerAuthorization = { email: account.email, ...result };
+                return result;
             } catch {
-                // Fall back to persisted server-issued authorization state in static/preview mode.
+                employerAuthorization = { email: account.email, authorized: false, status: "unavailable" };
+                return { authorized: false, status: "unavailable", token: null };
             }
-
-            const authorized = Boolean(account.backendAuthorized === true && account.authorizationStatus === "approved");
-            return {
-                authorized,
-                status: authorized ? "approved" : (account.authorizationStatus || "pending_review"),
-                token: account.authToken || null
-            };
         }
 
         async function requestBackendEmployerAuthorization() {
-            if (!employerAccount) {
+            if (!hasAuthenticatedEmployer()) {
                 openEmployerAuthModal("signup");
                 return;
             }
             try {
-                let nextStatus = "pending_review";
-                let authorized = false;
-                let authToken = employerAccount.authToken || null;
-
-                try {
-                    const res = await fetch(`${EMPLOYER_AUTH_ENDPOINT}/request`, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            email: employerAccount.email,
-                            company: employerAccount.company || "",
-                            name: employerAccount.name || ""
-                        })
-                    });
-                    if (res.ok) {
-                        const data = await res.json();
-                        authorized = Boolean(data?.authorized || data?.status === "approved");
-                        nextStatus = authorized ? "approved" : (data?.status || "pending_review");
-                        authToken = data?.token || authToken;
-                    }
-                } catch {
-                    // Static/preview fallback: keep account pending until backend approval is granted.
-                    nextStatus = "pending_review";
-                    authorized = false;
+                const res = await fetch(`${EMPLOYER_AUTH_ENDPOINT}/request`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        company: employerAccount.company || "",
+                        name: employerAccount.name || ""
+                    })
+                });
+                if (!res.ok) {
+                    throw new Error("Employer authorization service is unavailable.");
                 }
-
+                const data = await res.json();
+                const authorized = Boolean(data?.authorized || data?.status === "approved");
+                const nextStatus = authorized ? "approved" : (data?.status || "pending_review");
+                employerAuthorization = { email: employerAccount.email, authorized, status: nextStatus };
                 employerAccount = {
                     ...employerAccount,
                     authorizationStatus: nextStatus,
                     backendAuthorized: authorized,
-                    authToken,
                     authorizationRequestedAt: new Date().toISOString()
                 };
                 localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
@@ -1780,13 +1621,13 @@
                         : "Authorization request sent to backend. Job posting stays locked until approved.",
                     authorized ? "success" : "info"
                 );
-            } catch {
-                showToast("Unable to reach authorization service. Try again.", "error");
+            } catch (error) {
+                showToast(error.message || "Unable to reach authorization service. Try again.", "error");
             }
         }
 
         async function refreshEmployerAuthorizationFromBackend() {
-            if (!employerAccount) {
+            if (!hasAuthenticatedEmployer()) {
                 openEmployerAuthModal("signin");
                 return;
             }
@@ -1807,115 +1648,14 @@
             );
         }
 
-        async function handleEmployerSocialAuth(provider) {
-            const email = employerAccount?.email || `employer.${provider.toLowerCase()}@company.com`;
-            const company = employerAccount?.company || `${provider} Verified Employer`;
-            const baseAccount = {
-                ...(employerAccount || {}),
-                email,
-                company,
-                name: employerAccount?.name || "Hiring Manager",
-                provider,
-                verified: true
-            };
-            const authCheck = await checkEmployerAuthorizationWithBackend(baseAccount);
-            employerAccount = {
-                ...baseAccount,
-                authorizationStatus: authCheck.status,
-                backendAuthorized: authCheck.authorized,
-                authToken: authCheck.token
-            };
-            isRecruiterUnlocked = authCheck.authorized;
-            localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
-            updateEmployerUI();
-            renderEmployerJobsList();
-            closeModal("employer-auth-modal");
-            if (authCheck.authorized) {
-                openModal("recruiter-dashboard-modal");
-                switchAdminTab("post");
-                showToast(`Signed in with ${provider}. Backend authorization verified!`, "success");
-            } else {
-                openEmployerProfileModal();
-                showToast(`Signed in with ${provider}. Backend authorization is pending before you can post jobs.`, "info");
-            }
-        }
-
-        function handleEmployerEmailContinue(e) {
-            e.preventDefault();
-            const email = document.getElementById("emp-auth-email")?.value.trim();
-            if (!email) return;
-            pendingEmployerEmail = email;
-            pendingEmployerCode = generateEmployerCode();
-            const display = document.getElementById("emp-auth-email-display");
-            if (display) display.textContent = email;
-            const codeInput = document.getElementById("emp-verify-code");
-            if (codeInput) codeInput.value = "";
-            document.getElementById("emp-code-error")?.classList.add("hidden");
-            document.getElementById("emp-auth-step-1")?.classList.add("hidden");
-            document.getElementById("emp-auth-step-2")?.classList.remove("hidden");
-            showToast(`Demo verification code: ${pendingEmployerCode}`, "info");
-        }
-
-        function resendEmployerCode() {
-            if (!pendingEmployerEmail) return;
-            pendingEmployerCode = generateEmployerCode();
-            document.getElementById("emp-code-error")?.classList.add("hidden");
-            showToast(`New code sent to ${pendingEmployerEmail}: ${pendingEmployerCode}`, "info");
-        }
-
-        async function handleEmployerAccountSubmit(e) {
-            e.preventDefault();
-            const entered = (document.getElementById("emp-verify-code")?.value || "").trim();
-            const errorEl = document.getElementById("emp-code-error");
-            if (!pendingEmployerCode || entered !== pendingEmployerCode) {
-                errorEl?.classList.remove("hidden");
-                return;
-            }
-            errorEl?.classList.add("hidden");
-            const companyFromEmail = pendingEmployerEmail.split("@")[1]?.split(".")[0] || "Remote Company";
-            const baseAccount = {
-                ...(employerAccount || {}),
-                email: pendingEmployerEmail,
-                company: employerAccount?.company || companyFromEmail.charAt(0).toUpperCase() + companyFromEmail.slice(1),
-                name: employerAccount?.name || pendingEmployerEmail.split("@")[0],
-                verified: true
-            };
-            const authCheck = await checkEmployerAuthorizationWithBackend(baseAccount);
-            employerAccount = {
-                ...baseAccount,
-                authorizationStatus: authCheck.status,
-                backendAuthorized: authCheck.authorized,
-                authToken: authCheck.token
-            };
-            isRecruiterUnlocked = authCheck.authorized;
-            localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
-            updateEmployerUI();
-            renderEmployerJobsList();
-            closeModal("employer-auth-modal");
-            if (authCheck.authorized) {
-                openModal("recruiter-dashboard-modal");
-                switchAdminTab("post");
-                showToast("Employer account authorized! Ready to post a job.", "success");
-            } else {
-                openEmployerProfileModal();
-                showToast("Email verified! Complete your profile; backend authorization is required before posting jobs.", "info");
-            }
-        }
-
-        function switchEmployerToJobSeeker() {
-            closeModal("employer-auth-modal");
-            showJobSeekerView();
-        }
-
         async function handlePostJobClick() {
-            if (!employerAccount) {
+            if (!hasAuthenticatedEmployer()) {
                 openEmployerAuthModal("signup");
                 return;
             }
             const authCheck = await checkEmployerAuthorizationWithBackend(employerAccount);
             employerAccount.backendAuthorized = authCheck.authorized;
             employerAccount.authorizationStatus = authCheck.status;
-            isRecruiterUnlocked = authCheck.authorized;
             localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
             updateEmployerUI();
 
@@ -1948,14 +1688,13 @@
         }
 
         async function openEditJobModal(jobId) {
-            if (!employerAccount) {
+            if (!hasAuthenticatedEmployer()) {
                 openEmployerAuthModal("signin");
                 return;
             }
             const authCheck = await checkEmployerAuthorizationWithBackend(employerAccount);
             employerAccount.backendAuthorized = authCheck.authorized;
             employerAccount.authorizationStatus = authCheck.status;
-            isRecruiterUnlocked = authCheck.authorized;
             localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
             updateEmployerUI();
 
@@ -1998,9 +1737,8 @@
             const statusBanner = document.getElementById("emp-auth-status-banner");
             const statusText = document.getElementById("emp-auth-status-text");
 
-            if (employerAccount) {
+            if (hasAuthenticatedEmployer()) {
                 const authorized = isEmployerBackendAuthorized();
-                isRecruiterUnlocked = authorized;
                 profileBtn?.classList.remove("hidden");
                 profileBtn?.classList.add("flex");
                 heroProfileBtn?.classList.remove("hidden");
@@ -2044,63 +1782,6 @@
             }
         }
 
-        function openEditJobModal(jobId) {
-            if (!employerAccount && !isRecruiterUnlocked) {
-                openEmployerAuthModal("signin");
-                return;
-            }
-            const job = jobs.find(j => j.id === jobId);
-            if (!job) return;
-            document.getElementById("post-job-id").value = job.id;
-            document.getElementById("post-title").value = job.title || "";
-            document.getElementById("post-company").value = job.company || "";
-            document.getElementById("post-category").value = job.category || "Engineering";
-            document.getElementById("post-region").value = job.region || "all";
-            document.getElementById("post-salary").value = job.salary || "";
-            document.getElementById("post-description").value = job.description || "";
-            const applyUrlInput = document.getElementById("post-apply-url");
-            if (applyUrlInput) applyUrlInput.value = job.applyUrl || "";
-            document.getElementById("post-urgent").checked = Boolean(job.urgent);
-            const submitBtn = document.getElementById("post-submit-btn");
-            if (submitBtn) submitBtn.textContent = "Save Changes";
-            const tabBtn = document.getElementById("admin-tab-post");
-            if (tabBtn) tabBtn.textContent = "Edit Job";
-            openModal("recruiter-dashboard-modal");
-            switchAdminTab("post");
-        }
-
-        function updateEmployerUI() {
-            const profileBtn = document.getElementById("emp-nav-profile-btn");
-            const heroProfileBtn = document.getElementById("emp-hero-profile-btn");
-            const cardProfileBtn = document.getElementById("emp-card-profile-btn");
-            const signOutBtn = document.getElementById("emp-nav-signout-btn");
-            const signInBtn = document.getElementById("emp-nav-signin-btn");
-            if (employerAccount) {
-                profileBtn?.classList.remove("hidden");
-                profileBtn?.classList.add("flex");
-                heroProfileBtn?.classList.remove("hidden");
-                cardProfileBtn?.classList.remove("hidden");
-                signOutBtn?.classList.remove("hidden");
-                signInBtn?.classList.add("hidden");
-                const label = employerAccount.company || employerAccount.email || "Employer Profile";
-                const companyEl = document.getElementById("emp-nav-company");
-                const avatarEl = document.getElementById("emp-nav-avatar");
-                if (companyEl) companyEl.textContent = label;
-                if (avatarEl) avatarEl.textContent = label.charAt(0).toUpperCase();
-                const postCompanyInput = document.getElementById("post-company");
-                if (postCompanyInput && !postCompanyInput.value && employerAccount.company) {
-                    postCompanyInput.value = employerAccount.company;
-                }
-            } else {
-                profileBtn?.classList.add("hidden");
-                profileBtn?.classList.remove("flex");
-                heroProfileBtn?.classList.add("hidden");
-                cardProfileBtn?.classList.add("hidden");
-                signOutBtn?.classList.add("hidden");
-                signInBtn?.classList.remove("hidden");
-            }
-        }
-
         function switchAdminTab(tab) {
             const panels = {
                 post: document.getElementById("admin-panel-post"),
@@ -2126,14 +1807,13 @@
         }
 
         async function openApplicationsDashboard() {
-            if (!employerAccount) {
+            if (!hasAuthenticatedEmployer()) {
                 openEmployerAuthModal("signin");
                 return;
             }
             const authCheck = await checkEmployerAuthorizationWithBackend(employerAccount);
             employerAccount.backendAuthorized = authCheck.authorized;
             employerAccount.authorizationStatus = authCheck.status;
-            isRecruiterUnlocked = authCheck.authorized;
             localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
             updateEmployerUI();
             if (!authCheck.authorized) {
@@ -2169,14 +1849,13 @@
 
         async function handlePostJob(e) {
             e.preventDefault();
-            if (!employerAccount) {
+            if (!hasAuthenticatedEmployer()) {
                 openEmployerAuthModal("signin");
                 return;
             }
             const authCheck = await checkEmployerAuthorizationWithBackend(employerAccount);
             employerAccount.backendAuthorized = authCheck.authorized;
             employerAccount.authorizationStatus = authCheck.status;
-            isRecruiterUnlocked = authCheck.authorized;
             localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
             updateEmployerUI();
 
@@ -2265,7 +1944,7 @@
         }
 
         function openEmployerProfileModal() {
-            if (!employerAccount) {
+            if (!hasAuthenticatedEmployer()) {
                 openEmployerAuthModal("signup");
                 return;
             }
@@ -2279,11 +1958,15 @@
 
         function saveEmployerProfile(e) {
             e.preventDefault();
+            if (!currentUser) {
+                openEmployerAuthModal("signin");
+                return;
+            }
             employerAccount = {
-                ...(employerAccount || {}),
+                ...(hasAuthenticatedEmployer() ? employerAccount : {}),
                 company: document.getElementById("emp-prof-company").value.trim(),
                 name: document.getElementById("emp-prof-name").value.trim(),
-                email: document.getElementById("emp-prof-email").value.trim(),
+                email: currentUser.email,
                 website: document.getElementById("emp-prof-website").value.trim(),
                 about: document.getElementById("emp-prof-about").value.trim()
             };
@@ -2293,13 +1976,8 @@
             showToast("Employer profile saved!", "success");
         }
 
-        function handleEmployerSignOut() {
-            employerAccount = null;
-            isRecruiterUnlocked = false;
-            localStorage.removeItem("rp_employer");
-            updateEmployerUI();
-            renderEmployerJobsList();
-            showToast("Signed out of employer account.", "info");
+        async function handleEmployerSignOut() {
+            await handleSignOut();
         }
 
         function renderEmployerJobsList() {
@@ -2395,6 +2073,7 @@
             bindLocationPicker("cand-location", "cand-location-suggestions");
             bindLocationPicker("apply-location", "apply-location-suggestions");
             updateAuthUI();
+            restoreAuthSession();
             updateEmployerUI();
             updateSavedBadge();
             renderJobs();
