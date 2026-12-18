@@ -1369,16 +1369,23 @@
                 ? "py-3 text-[#0F294A] border-b-2 border-[#00A8D6] bg-cyan-50/30"
                 : "py-3 text-slate-500 hover:text-[#0F294A]";
             const alert = document.getElementById("auth-alert");
-            alert?.classList.add("hidden");
-            if (alert) alert.textContent = "";
+            if (alert) {
+                alert.className = "hidden mb-4 p-3 rounded-xl text-xs font-semibold";
+                alert.textContent = "";
+            }
         }
 
         function showAuthError(message) {
+            showAuthMessage(message, "error");
+        }
+
+        function showAuthMessage(message, type) {
             const alert = document.getElementById("auth-alert");
             if (!alert) return;
             alert.textContent = message;
-            alert.classList.remove("hidden");
-            alert.classList.add("bg-rose-50", "border", "border-rose-200", "text-rose-700");
+            alert.className = type === "success"
+                ? "mb-4 p-3 rounded-xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-700"
+                : "mb-4 p-3 rounded-xl text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-700";
         }
 
         async function sendAuthRequest(path, payload) {
@@ -1418,6 +1425,10 @@
                     email: document.getElementById("signup-email").value.trim(),
                     password: document.getElementById("signup-password").value
                 });
+                if (result.confirmationRequired) {
+                    showAuthMessage(result.message, "success");
+                    return;
+                }
                 completeAuth(result.user, `Welcome to RemotePath, ${result.user.name}!`);
             } catch (error) {
                 showAuthError(error.message || "Unable to create your account. Please try again.");
