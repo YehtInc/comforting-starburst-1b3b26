@@ -331,30 +331,12 @@
                             <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i><span>Review and organize applications from your inbox</span></li>
                         </ul>
                         <div class="flex flex-col gap-2.5 pt-2">
-                            <div id="emp-auth-status-banner" class="hidden rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900 space-y-2">
-                                <div class="flex items-start gap-2">
-                                    <i class="fa-solid fa-shield-halved text-amber-600 mt-0.5"></i>
-                                    <p id="emp-auth-status-text" class="font-semibold leading-snug">Backend authorization is pending. Your employer account must be approved before posting jobs.</p>
-                                </div>
-                                <div class="flex flex-wrap gap-2">
-                                    <button type="button" onclick="requestBackendEmployerAuthorization()" class="px-3 py-1.5 rounded-lg bg-[#0F294A] hover:bg-[#183d6e] text-white font-bold text-[11px] transition">
-                                        Request Backend Approval
-                                    </button>
-                                    <button type="button" onclick="refreshEmployerAuthorizationFromBackend()" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100/60 text-amber-900 font-bold text-[11px] transition">
-                                        Check Status
-                                    </button>
-                                </div>
-                            </div>
-                            <button type="button" onclick="handlePostJobClick()" class="w-full bg-[#0F294A] hover:bg-[#183d6e] text-white font-bold py-3 rounded-xl text-sm transition">
-                                Post Job Now
-                            </button>
-                            <button type="button" onclick="openApplicationsDashboard()" class="w-full border border-slate-300 hover:bg-slate-50 text-[#0F294A] font-bold py-3 rounded-xl text-sm transition">
-                                Open Applications Inbox
-                            </button>
-                            <button type="button" id="emp-card-profile-btn" onclick="openEmployerProfileModal()" class="hidden w-full border border-cyan-200 bg-cyan-50 text-[#0F294A] font-bold py-2.5 rounded-xl text-xs transition">
-                                Edit Employer Profile
-                            </button>
-                        </div>
+                        <button type="button" onclick="openEmployerProfileModal()" class="w-full border border-slate-300 hover:bg-slate-50 text-[#0F294A] font-bold py-3 rounded-xl text-sm transition">
+                            Employer Profile
+                        </button>
+                        <button type="button" onclick="openSuperAdminModal()" class="w-full border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold py-2.5 rounded-xl text-xs transition">
+                            <i class="fa-solid fa-key mr-1"></i> Admin Access
+                        </button>
                     </div>
                 </div>
             </div>
@@ -857,6 +839,37 @@
     </div>
 
     <!-- =================================================================== -->
+    <!-- MODAL: YOUNGtm ADMIN OVERRIDE AUTH                                  -->
+    <!-- =================================================================== -->
+    <div id="super-admin-modal" class="hidden fixed inset-0 z-[75] flex items-center justify-center p-4 bg-slate-900/60">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+                <div>
+                    <h2 class="text-lg font-extrabold text-[#0F294A]">Youngtm Admin Access</h2>
+                    <p class="text-xs text-slate-500">Required to edit job listings belonging to other companies.</p>
+                </div>
+                <button type="button" onclick="closeModal('super-admin-modal')" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleSuperAdminSignIn(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Admin Account</label>
+                    <input type="text" id="super-admin-user" required placeholder="Username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#00A8D6] outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                    <input type="password" id="super-admin-pass" required placeholder="Enter password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#00A8D6] outline-none">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('super-admin-modal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Cancel</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl text-xs font-bold bg-[#0F294A] hover:bg-[#183d6e] text-white">Unlock Cross-Company Edit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
     <!-- MODAL: CONTACT & SUPPORT                                            -->
     <!-- =================================================================== -->
     <div id="support-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60">
@@ -906,6 +919,8 @@
         // 1. STATE & SEED DATA
         // -----------------------------------------------------------------
         const ADMIN_PASSCODE = "admin123";
+        const SUPER_ADMIN_ACCOUNT = "Youngtm";
+        const SUPER_ADMIN_PASSWORD = "Admin123";
         const EMPLOYER_AUTH_ENDPOINT = "/api/employers/authorization";
         let supportEmailAddress = "support@remotepath.io";
         let isRecruiterUnlocked = false;
@@ -918,6 +933,7 @@
         let pendingCandidateAuth = null;
         let pendingCandidateCode = "";
         let employerAccount = JSON.parse(localStorage.getItem("rp_employer") || "null");
+        let superAdminSession = JSON.parse(sessionStorage.getItem("rp_super_admin") || "null");
         let pendingEmployerEmail = "";
         let pendingEmployerCode = "";
         let savedJobs = JSON.parse(localStorage.getItem("rp_saved_jobs") || "[]");
@@ -1120,6 +1136,7 @@
             const modals = [
                 "employer-auth-modal",
                 "employer-profile-modal",
+                "super-admin-modal",
                 "recruiter-dashboard-modal",
                 "recruiter-auth-modal",
                 "job-modal",
@@ -1947,6 +1964,57 @@
             showJobSeekerView();
         }
 
+        function handleEmployerSignOut() {
+            employerAccount = null;
+            superAdminSession = null;
+            pendingEmployerEmail = "";
+            pendingEmployerCode = "";
+            isRecruiterUnlocked = false;
+            localStorage.removeItem("rp_employer");
+            sessionStorage.removeItem("rp_super_admin");
+            closeModal("recruiter-dashboard-modal");
+            closeModal("employer-profile-modal");
+            closeModal("super-admin-modal");
+            updateEmployerUI();
+            renderEmployerJobsList();
+            showToast("Signed out of employer account.", "info");
+        }
+
+        function isYoungtmSuperAdmin() {
+            return Boolean(
+                superAdminSession &&
+                superAdminSession.username === SUPER_ADMIN_ACCOUNT &&
+                superAdminSession.authenticated === true
+            );
+        }
+
+        function openSuperAdminModal() {
+            const userInput = document.getElementById("super-admin-user");
+            const passInput = document.getElementById("super-admin-pass");
+            if (userInput) userInput.value = superAdminSession?.username || "";
+            if (passInput) passInput.value = "";
+            openModal("super-admin-modal");
+        }
+
+        function handleSuperAdminSignIn(e) {
+            e.preventDefault();
+            const username = (document.getElementById("super-admin-user")?.value || "").trim();
+            const password = document.getElementById("super-admin-pass")?.value || "";
+            if (username !== SUPER_ADMIN_ACCOUNT || password !== SUPER_ADMIN_PASSWORD) {
+                showToast("Access denied. Only Youngtm with the valid password can edit other jobs.", "error");
+                return;
+            }
+            superAdminSession = {
+                username: SUPER_ADMIN_ACCOUNT,
+                authenticated: true,
+                signedInAt: Date.now()
+            };
+            sessionStorage.setItem("rp_super_admin", JSON.stringify(superAdminSession));
+            closeModal("super-admin-modal");
+            renderEmployerJobsList();
+            showToast("Youngtm admin override unlocked for editing other jobs.", "success");
+        }
+
         async function handlePostJobClick() {
             if (!employerAccount) {
                 openEmployerAuthModal("signup");
@@ -2006,6 +2074,10 @@
             }
             const job = jobs.find(j => j.id === jobId);
             if (!job) return;
+            if (!canEmployerManageJob(job)) {
+                showToast("You can only edit job listings belonging to your company.", "error");
+                return;
+            }
             document.getElementById("post-job-id").value = job.id;
             document.getElementById("post-title").value = job.title || "";
             document.getElementById("post-company").value = job.company || "";
@@ -2085,7 +2157,7 @@
         }
 
         function openEditJobModal(jobId) {
-            if (!employerAccount && !isRecruiterUnlocked) {
+            if (!employerAccount) {
                 openEmployerAuthModal("signin");
                 return;
             }
@@ -2254,10 +2326,15 @@
             if (editingId) {
                 const idx = jobs.findIndex(j => j.id === editingId);
                 if (idx !== -1) {
+                    if (!canEmployerManageJob(jobs[idx])) {
+                        showToast("Blocked: you can only update job listings belonging to your company.", "error");
+                        return;
+                    }
                     jobs[idx] = {
                         ...jobs[idx],
                         title,
                         company,
+                        ownerEmail: jobs[idx].ownerEmail || employerAccount.email || "",
                         region,
                         locationLabel: regionLabels[region] || "Remote — Anywhere",
                         category,
@@ -2281,6 +2358,7 @@
                 id: "job-" + Date.now(),
                 title,
                 company,
+                ownerEmail: employerAccount.email || "",
                 region,
                 locationLabel: regionLabels[region] || "Remote — Anywhere",
                 category,
@@ -2333,13 +2411,19 @@
             showToast("Employer profile saved!", "success");
         }
 
-        function handleEmployerSignOut() {
-            employerAccount = null;
-            isRecruiterUnlocked = false;
-            localStorage.removeItem("rp_employer");
-            updateEmployerUI();
-            renderEmployerJobsList();
-            showToast("Signed out of employer account.", "info");
+        function canEmployerManageJob(job) {
+            if (!job) return false;
+            if (isYoungtmSuperAdmin()) return true;
+            if (!employerAccount) return false;
+            const empCompany = (employerAccount.company || "").trim().toLowerCase();
+            const jobCompany = (job.company || "").trim().toLowerCase();
+            if (!empCompany || !jobCompany) return false;
+            const companyMatches = empCompany === jobCompany;
+            if (!companyMatches) return false;
+            if (job.ownerEmail && employerAccount.email) {
+                return job.ownerEmail.trim().toLowerCase() === employerAccount.email.trim().toLowerCase();
+            }
+            return true;
         }
 
         function renderEmployerJobsList() {
@@ -2363,9 +2447,9 @@
                         <span class="font-bold text-emerald-700">${job.salary}</span>
                         <div class="flex items-center gap-2.5">
                             <span class="text-slate-400">${job.postedAt}</span>
-                            <button type="button" onclick="openEditJobModal('${job.id}')" class="font-bold text-[#00A8D6] hover:text-[#0F294A] transition">
+                            ${canEmployerManageJob(job) ? `<button type="button" onclick="openEditJobModal('${job.id}')" class="font-bold text-[#00A8D6] hover:text-[#0F294A] transition">
                                 <i class="fa-solid fa-pen-to-square mr-1"></i>Edit
-                            </button>
+                            </button>` : ""}
                         </div>
                     </div>
                 </div>
