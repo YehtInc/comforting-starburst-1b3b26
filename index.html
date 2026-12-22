@@ -918,7 +918,7 @@
         // -----------------------------------------------------------------
         // 1. STATE & SEED DATA
         // -----------------------------------------------------------------
-        const ADMIN_PASSCODE = "admin123";
+        const ADMIN_PASSCODE = "Admin123";
         const SUPER_ADMIN_ACCOUNT = "Youngtm";
         const SUPER_ADMIN_PASSWORD = "Admin123";
         const EMPLOYER_AUTH_ENDPOINT = "/api/employers/authorization";
@@ -1707,7 +1707,7 @@
                 verifyBadge?.classList.toggle("hidden", Boolean(currentUser.verified));
                 verifyBadge?.classList.toggle("inline-flex", !currentUser.verified);
             } else {
-                guest?.classList.remove("hidden");
+                guest?.classList.add("hidden");
                 user?.classList.add("hidden");
                 user?.classList.remove("flex");
                 verifyBadge?.classList.add("hidden");
