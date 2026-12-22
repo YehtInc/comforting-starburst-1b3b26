@@ -49,12 +49,18 @@
     <!-- =================================================================== -->
     <div id="job-seeker-view" class="min-h-screen flex flex-col">
         <!-- Sticky Top Navigation -->
-        <header class="sticky top-0 z-40 bg-white border-b border-slate-200">
-            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
-                <div class="flex items-center gap-4 sm:gap-6 min-w-0">
+        <header class="sticky top-0 z-40 bg-white border-b border-slate-200 overflow-x-clip">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+                <div class="flex items-center gap-3 xl:gap-6 min-w-0">
                     <button type="button" onclick="showJobSeekerView()" class="flex items-center gap-2 text-left group shrink-0">
-                        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 transition-transform duration-200 group-hover:scale-[1.02]" aria-label="RemotePath">
-                            <svg class="h-8 sm:h-11 w-auto" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <img
+                            src="Remotepath jslogo.png"
+                            alt="RemotePath"
+                            class="h-7 sm:h-9 lg:h-10 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-[1.02]"
+                            onerror="this.classList.add('hidden'); document.getElementById('js-logo-fallback').classList.remove('hidden');"
+                        >
+                        <div id="js-logo-fallback" class="hidden flex items-center gap-1.5 sm:gap-2 shrink-0" aria-label="RemotePath">
+                            <svg class="h-7 sm:h-9 lg:h-10 w-auto" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <defs>
                                     <linearGradient id="rpGradMain" x1="10" y1="70" x2="95" y2="12" gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#0F294A"/>
@@ -62,75 +68,70 @@
                                         <stop offset="100%" stop-color="#10E5A5"/>
                                     </linearGradient>
                                 </defs>
-                                <!-- Cloud & Globe Outline -->
                                 <path d="M26 56C17.2 56 10 48.8 10 40C10 32.1 15.8 25.5 23.4 24.2C27.5 15.3 36.5 9 47 9C59.8 9 70.4 18.2 72.6 30.4C80.2 31.3 86 37.8 86 45.5C86 51.4 82.6 56 77 56H26Z" stroke="url(#rpGradMain)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <!-- Globe Longitude/Latitude Arcs -->
-                                <ellipse cx="46" cy="36" rx="14" ry="26" stroke="url(#rpGradMain)" stroke-width="2.4" opacity="0.85"/>
-                                <path d="M22 33H70" stroke="url(#rpGradMain)" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
-                                <path d="M24 45H68" stroke="url(#rpGradMain)" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
-                                <!-- Winding Road Arrow -->
-                                <path d="M31 72C31 61 44 58 47 49C50 40 38 36 42 26C45 18 59 15 74 11" stroke="white" stroke-width="11" stroke-linecap="round"/>
                                 <path d="M31 72C31 61 44 58 47 49C50 40 38 36 42 26C45 18 59 15 74 11" stroke="url(#rpGradMain)" stroke-width="7.5" stroke-linecap="round"/>
-                                <!-- Road Dashes -->
-                                <path d="M35 66C38 61 45 57 46 52" stroke="white" stroke-width="1.8" stroke-dasharray="3.5 3.5" stroke-linecap="round"/>
-                                <path d="M44 40C42 35 42 30 45 25" stroke="white" stroke-width="1.8" stroke-dasharray="3.5 3.5" stroke-linecap="round"/>
-                                <!-- Arrowhead -->
                                 <path d="M63 6L80 9L70 23L68 13L63 6Z" fill="#10E5A5"/>
                             </svg>
-                            <span class="text-lg sm:text-2xl font-extrabold tracking-tight leading-none">
+                            <span class="text-base sm:text-xl lg:text-2xl font-extrabold tracking-tight leading-none whitespace-nowrap">
                                 <span class="text-[#0F294A]">Remote</span><span class="text-[#00A8D6]">Path</span>
                             </span>
                         </div>
                     </button>
-                    <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600">
-                        <button type="button" onclick="showJobSeekerView()" class="text-[#0F294A] font-bold hover:text-[#00A8D6] transition">Find jobs</button>
-                        <button type="button" onclick="openCandidateProfileModal()" class="hover:text-[#0F294A] transition">My Resume</button>
-                        <button type="button" onclick="toggleSavedFilter()" class="hover:text-[#0F294A] transition flex items-center gap-1.5">
+                    <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-semibold text-slate-600 shrink-0">
+                        <button type="button" onclick="showJobSeekerView()" class="text-[#0F294A] font-bold hover:text-[#00A8D6] transition whitespace-nowrap">Find jobs</button>
+                        <button type="button" id="nav-my-resume" onclick="openCandidateProfileModal()" class="hidden hover:text-[#0F294A] transition whitespace-nowrap">My Resume</button>
+                        <button type="button" onclick="toggleSavedFilter()" class="hover:text-[#0F294A] transition flex items-center gap-1.5 whitespace-nowrap">
                             Saved
                             <span id="saved-count-badge" class="hidden bg-[#00A8D6] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
                         </button>
+                        <button type="button" onclick="showAboutPage()" class="hover:text-[#0F294A] transition whitespace-nowrap">About</button>
                     </nav>
                 </div>
 
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- Guest Auth Controls (Desktop only; mobile uses drawer menu) -->
-                    <div id="auth-guest-controls" class="hidden md:flex items-center gap-2">
-                        <button type="button" onclick="openAuthModal('signin')" class="px-3.5 py-2 rounded-xl text-sm font-bold text-[#0F294A] hover:bg-slate-100 transition">Sign in</button>
-                        <button type="button" onclick="openAuthModal('signup')" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#0F294A] hover:bg-[#183d6e] text-white transition">Create account</button>
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <!-- Guest Auth Controls (Desktop/Tablet only; mobile uses drawer menu) -->
+                    <div id="auth-guest-controls" class="hidden md:flex items-center gap-1.5 lg:gap-2 shrink-0">
+                        <button type="button" onclick="openAuthModal('signin')" class="px-2.5 lg:px-3.5 py-2 rounded-xl text-xs lg:text-sm font-bold text-[#0F294A] hover:bg-slate-100 transition whitespace-nowrap">Sign in</button>
+                        <button type="button" onclick="openAuthModal('signup')" class="px-3 lg:px-4 py-2 rounded-xl text-xs lg:text-sm font-bold bg-[#0F294A] hover:bg-[#183d6e] text-white transition whitespace-nowrap">
+                            <span class="hidden lg:inline">Create account</span>
+                            <span class="lg:hidden">Sign up</span>
+                        </button>
                     </div>
 
                     <!-- Signed-in User Controls -->
-                    <div id="auth-user-controls" class="hidden items-center gap-2">
-                        <button type="button" id="verify-email-badge" onclick="resendVerificationEmail()" class="hidden items-center gap-1 text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-full">
-                            <i class="fa-solid fa-envelope"></i> Verify
+                    <div id="auth-user-controls" class="hidden items-center gap-1.5 sm:gap-2 shrink-0">
+                        <button type="button" id="verify-email-badge" onclick="resendVerificationEmail()" class="hidden items-center gap-1 text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 px-2 py-1 rounded-full whitespace-nowrap">
+                            <i class="fa-solid fa-envelope"></i> <span class="hidden sm:inline">Verify</span>
                         </button>
-                        <button type="button" onclick="openCandidateProfileModal()" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 transition">
-                            <span id="user-avatar-initial" class="w-7 h-7 rounded-full bg-[#00A8D6] text-white text-xs font-extrabold flex items-center justify-center">U</span>
-                            <span id="user-display-name" class="hidden sm:inline text-sm font-bold text-[#0F294A]">Candidate</span>
+                        <button type="button" onclick="openCandidateProfileModal()" class="flex items-center gap-1.5 sm:gap-2 px-2 py-1.5 rounded-xl hover:bg-slate-100 transition shrink-0">
+                            <span id="user-avatar-initial" class="w-7 h-7 rounded-full bg-[#00A8D6] text-white text-xs font-extrabold flex items-center justify-center shrink-0">U</span>
+                            <span id="user-display-name" class="hidden xl:inline text-sm font-bold text-[#0F294A] max-w-[120px] truncate">Candidate</span>
                         </button>
-                        <button type="button" onclick="handleSignOut()" class="text-xs font-bold text-slate-500 hover:text-rose-600 px-2 py-1.5 transition">Sign out</button>
+                        <button type="button" onclick="handleSignOut()" class="text-xs font-bold text-slate-500 hover:text-rose-600 px-1.5 sm:px-2 py-1.5 transition whitespace-nowrap">Sign out</button>
                     </div>
 
-                    <div class="hidden sm:block h-6 w-px bg-slate-200 mx-1"></div>
+                    <div class="hidden md:block h-6 w-px bg-slate-200 mx-0.5 shrink-0"></div>
 
-                    <button type="button" onclick="showEmployersPage()" class="hidden sm:inline-flex text-sm font-bold text-[#00A8D6] hover:text-[#0F294A] transition whitespace-nowrap">
-                        Employers / Post Job
+                    <button type="button" onclick="showEmployersPage()" class="hidden md:inline-flex items-center gap-1.5 text-xs lg:text-sm font-bold text-[#00A8D6] hover:text-[#0F294A] transition whitespace-nowrap shrink-0">
+                        <span>Employers</span>
+                        <span class="hidden xl:inline">/ Post Job</span>
                     </button>
 
-                    <!-- Mobile Menu Toggle -->
-                    <button type="button" onclick="toggleMobileMenu()" aria-label="Open menu" class="md:hidden w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-600 shrink-0">
-                        <i class="fa-solid fa-bars"></i>
+                    <!-- Mobile & Compact Tablet Menu Toggle -->
+                    <button type="button" onclick="toggleMobileMenu()" aria-label="Open menu" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-600 shrink-0 hover:bg-slate-50">
+                        <i class="fa-solid fa-bars text-sm"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Mobile Drawer Menu -->
-            <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-2 text-sm font-semibold shadow-md">
+            <!-- Mobile & Compact Tablet Drawer Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-1.5 text-sm font-semibold shadow-md">
                 <button type="button" onclick="showJobSeekerView(); toggleMobileMenu();" class="block w-full text-left py-2.5 text-[#0F294A]">Find jobs</button>
-                <button type="button" onclick="openCandidateProfileModal(); toggleMobileMenu();" class="block w-full text-left py-2.5 text-slate-600">My Resume</button>
+                <button type="button" id="mobile-nav-my-resume" onclick="openCandidateProfileModal(); toggleMobileMenu();" class="hidden w-full text-left py-2.5 text-slate-600">My Resume</button>
                 <button type="button" onclick="toggleSavedFilter(); toggleMobileMenu();" class="block w-full text-left py-2.5 text-slate-600">Saved Jobs</button>
+                <button type="button" onclick="showAboutPage(); toggleMobileMenu();" class="block w-full text-left py-2.5 text-slate-600">About</button>
                 <button type="button" onclick="showEmployersPage(); toggleMobileMenu();" class="block w-full text-left py-2.5 text-[#00A8D6] font-bold">Employers / Post Job</button>
-                <div class="pt-2 border-t border-slate-100 flex gap-2">
+                <div id="mobile-auth-guest-controls" class="hidden pt-2 border-t border-slate-100 flex gap-2">
                     <button type="button" onclick="openAuthModal('signin'); toggleMobileMenu();" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-[#0F294A] font-bold">Sign in</button>
                     <button type="button" onclick="openAuthModal('signup'); toggleMobileMenu();" class="flex-1 py-2.5 rounded-xl bg-[#0F294A] text-white font-bold">Create account</button>
                 </div>
@@ -196,6 +197,16 @@
                 <!-- Left Column: Job Cards -->
                 <div class="lg:col-span-5 space-y-3">
                     <div id="job-list" class="space-y-3"></div>
+                    <!-- Pagination Controls -->
+                    <div id="job-pagination" class="hidden pt-2 flex items-center justify-between gap-2 text-xs">
+                        <button type="button" id="page-prev-btn" onclick="changeJobPage(-1)" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-[#0F294A] font-bold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> Previous
+                        </button>
+                        <div id="page-numbers" class="flex items-center gap-1.5 font-bold"></div>
+                        <button type="button" id="page-next-btn" onclick="changeJobPage(1)" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-[#0F294A] font-bold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                            Next <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
                     <div id="empty-state" class="hidden bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-3">
                         <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-xl">
                             <i class="fa-solid fa-briefcase"></i>
@@ -215,6 +226,88 @@
             </div>
         </main>
 
+        <!-- About Section Down the Homepage -->
+        <section id="home-about-section" class="bg-white border-t border-slate-200 mt-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#00A8D6] bg-cyan-50 border border-cyan-100 px-3 py-1 rounded-full">About RemotePath</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0F294A] leading-tight tracking-tight">
+                            Connecting global talent with <span class="text-[#00A8D6]">verified remote</span> careers.
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            Where you live shouldn't limit where you work. RemotePath bridges skilled professionals across the US, Europe, Africa, and Asia with forward-thinking companies building distributed teams—with upfront salary ranges, clear timezone notes, and verified listings.
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 text-center">
+                                <p class="text-base font-extrabold text-[#0F294A]">4 Regions</p>
+                                <p class="text-[11px] font-medium text-slate-500">Global reach</p>
+                            </div>
+                            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 text-center">
+                                <p class="text-base font-extrabold text-[#00A8D6]">100%</p>
+                                <p class="text-[11px] font-medium text-slate-500">Remote roles</p>
+                            </div>
+                            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 text-center">
+                                <p class="text-base font-extrabold text-[#0F294A]">Verified</p>
+                                <p class="text-[11px] font-medium text-slate-500">Employers</p>
+                            </div>
+                            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 text-center">
+                                <p class="text-base font-extrabold text-emerald-600">Free</p>
+                                <p class="text-[11px] font-medium text-slate-500">For seekers</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button type="button" onclick="showAboutPage()" class="bg-[#0F294A] hover:bg-[#183d6e] text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
+                                Learn more about us
+                            </button>
+                            <button type="button" onclick="showEmployersPage()" class="border border-slate-300 hover:bg-slate-50 text-[#0F294A] font-bold px-5 py-2.5 rounded-xl text-sm transition">
+                                Hire remote talent
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="rounded-3xl overflow-hidden shadow-lg border border-slate-200 aspect-[4/3] sm:aspect-[3/4] bg-slate-100">
+                            <img src="RemotePath IMG2.jpeg" alt="Remote professional working on laptop and phone from a sunny outdoor cafe" class="w-full h-full object-cover object-top" data-fallback-idx="0">
+                        </div>
+                        <div class="rounded-3xl overflow-hidden shadow-lg border border-slate-200 aspect-[4/3] sm:aspect-[3/4] bg-slate-100 sm:mt-8">
+                            <img src="RemotePath IMG3.jpeg" alt="Smiling remote team member on a video call with colleagues from a bright home office" class="w-full h-full object-cover object-top" data-fallback-idx="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-slate-100">
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-50 text-[#00A8D6] flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-[#0F294A]">Trust &amp; Verification</h3>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Employer accounts go through verification before publishing so candidates can apply with confidence.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-earth-africa"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-[#0F294A]">Borderless Access</h3>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">We spotlight opportunities open across the US, Americas, Europe, Africa, and Asia.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#0F294A] flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-[#0F294A]">Fast &amp; Transparent</h3>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Clear salary ranges, upfront timezone alignment, and simple resume applications—no clutter.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Mobile Job Detail Bottom Sheet -->
         <div id="mobile-job-sheet" class="hidden lg:hidden fixed inset-0 z-50 bg-slate-900/60 flex items-end">
             <div class="bg-white w-full max-h-[88vh] rounded-t-3xl flex flex-col overflow-hidden animate-slide-up">
@@ -233,6 +326,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
                 <p>&copy; <span id="footer-year"></span> <strong id="footer-brand-name" class="text-[#0F294A]">RemotePath</strong>. All rights reserved.</p>
                 <div class="flex flex-wrap items-center gap-4 font-semibold">
+                    <button type="button" onclick="showAboutPage()" class="hover:text-[#0F294A]">About</button>
                     <button type="button" onclick="showEmployersPage()" class="hover:text-[#0F294A]">For Employers</button>
                     <button type="button" onclick="openSupportModal()" class="hover:text-[#0F294A]">Contact &amp; Support</button>
                 </div>
@@ -241,55 +335,43 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- VIEW 2: EMPLOYERS / POST A JOB LANDING PAGE (Indeed-style)          -->
+    <!-- VIEW 2: EMPLOYERS / POST A JOB LANDING PAGE                          -->
     <!-- =================================================================== -->
     <div id="employers-page" class="hidden min-h-screen flex flex-col bg-white">
-        <!-- Focused Employer Header (No job-seeker nav links) -->
-        <header class="sticky top-0 z-40 bg-[#0F294A] text-white border-b border-white/10">
-            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <header class="sticky top-0 z-40 bg-[#0F294A] text-white border-b border-white/10 overflow-x-clip">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
                 <div class="flex items-center gap-2 sm:gap-3 min-w-0">
                     <div class="bg-white rounded-xl px-2 sm:px-2.5 py-1 shadow-sm flex items-center gap-1.5 sm:gap-2 shrink-0" aria-label="RemotePath">
-                        <svg class="h-7 sm:h-9 w-auto" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="rpGradEmp" x1="10" y1="70" x2="95" y2="12" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#0F294A"/>
-                                    <stop offset="50%" stop-color="#00A8D6"/>
-                                    <stop offset="100%" stop-color="#10E5A5"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M26 56C17.2 56 10 48.8 10 40C10 32.1 15.8 25.5 23.4 24.2C27.5 15.3 36.5 9 47 9C59.8 9 70.4 18.2 72.6 30.4C80.2 31.3 86 37.8 86 45.5C86 51.4 82.6 56 77 56H26Z" stroke="url(#rpGradEmp)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <ellipse cx="46" cy="36" rx="14" ry="26" stroke="url(#rpGradEmp)" stroke-width="2.4" opacity="0.85"/>
-                            <path d="M22 33H70" stroke="url(#rpGradEmp)" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
-                            <path d="M24 45H68" stroke="url(#rpGradEmp)" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
-                            <path d="M31 72C31 61 44 58 47 49C50 40 38 36 42 26C45 18 59 15 74 11" stroke="white" stroke-width="11" stroke-linecap="round"/>
-                            <path d="M31 72C31 61 44 58 47 49C50 40 38 36 42 26C45 18 59 15 74 11" stroke="url(#rpGradEmp)" stroke-width="7.5" stroke-linecap="round"/>
-                            <path d="M35 66C38 61 45 57 46 52" stroke="white" stroke-width="1.8" stroke-dasharray="3.5 3.5" stroke-linecap="round"/>
-                            <path d="M44 40C42 35 42 30 45 25" stroke="white" stroke-width="1.8" stroke-dasharray="3.5 3.5" stroke-linecap="round"/>
-                            <path d="M63 6L80 9L70 23L68 13L63 6Z" fill="#10E5A5"/>
-                        </svg>
-                        <span class="text-base sm:text-xl font-extrabold tracking-tight leading-none">
-                            <span class="text-[#0F294A]">Remote</span><span class="text-[#00A8D6]">Path</span>
-                        </span>
+                        <img
+                            src="Remotepath elogo.png"
+                            alt="RemotePath Employers"
+                            class="h-6 sm:h-8 lg:h-9 w-auto object-contain shrink-0"
+                            onerror="this.classList.add('hidden'); document.getElementById('emp-logo-fallback').classList.remove('hidden');"
+                        >
+                        <div id="emp-logo-fallback" class="hidden flex items-center gap-1.5">
+                            <span class="text-sm sm:text-lg lg:text-xl font-extrabold tracking-tight leading-none whitespace-nowrap">
+                                <span class="text-[#0F294A]">Remote</span><span class="text-[#00A8D6]">Path</span>
+                            </span>
+                        </div>
                     </div>
-                    <span class="hidden sm:inline-block text-[10px] font-bold text-cyan-200 bg-white/10 border border-white/15 px-2.5 py-1 rounded-full uppercase tracking-wider whitespace-nowrap">For Employers</span>
+                    <span class="hidden md:inline-block text-[10px] font-bold text-cyan-200 bg-white/10 border border-white/15 px-2.5 py-1 rounded-full uppercase tracking-wider whitespace-nowrap shrink-0">For Employers</span>
                 </div>
 
-                <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-                    <!-- Hidden until signed in -->
-                    <button type="button" id="emp-nav-profile-btn" onclick="openEmployerProfileModal()" class="hidden items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">
-                        <span id="emp-nav-avatar" class="w-6 h-6 rounded-full bg-[#00A8D6] text-[#0F294A] flex items-center justify-center font-extrabold">E</span>
-                        <span id="emp-nav-company" class="hidden sm:inline">Employer Profile</span>
-                        <span id="emp-nav-auth-badge" class="hidden sm:inline text-[10px] px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/40">Pending</span>
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <button type="button" id="emp-nav-profile-btn" onclick="openEmployerProfileModal()" class="hidden items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition shrink-0">
+                        <span id="emp-nav-avatar" class="w-6 h-6 rounded-full bg-[#00A8D6] text-[#0F294A] flex items-center justify-center font-extrabold shrink-0">E</span>
+                        <span id="emp-nav-company" class="hidden lg:inline max-w-[130px] truncate">Employer Profile</span>
+                        <span id="emp-nav-auth-badge" class="hidden xl:inline text-[10px] px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/40 whitespace-nowrap">Pending</span>
                     </button>
-                    <button type="button" id="emp-nav-signout-btn" onclick="handleEmployerSignOut()" class="hidden text-xs font-bold text-slate-200 hover:text-white px-2 py-2 transition whitespace-nowrap">Sign out</button>
+                    <button type="button" id="emp-nav-signout-btn" onclick="handleEmployerSignOut()" class="hidden text-xs font-bold text-slate-200 hover:text-white px-1.5 sm:px-2 py-2 transition whitespace-nowrap shrink-0">Sign out</button>
 
-                    <!-- Shown when signed out -->
-                    <button type="button" id="emp-nav-signin-btn" onclick="openEmployerAuthModal('signin')" class="px-2.5 sm:px-3.5 py-2 rounded-xl border border-white/30 hover:bg-white/10 text-xs sm:text-sm font-bold transition whitespace-nowrap">
+                    <button type="button" id="emp-nav-signin-btn" onclick="openEmployerAuthModal('signin')" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-white/30 hover:bg-white/10 text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
                         Sign in
                     </button>
 
-                    <button type="button" onclick="showJobSeekerView()" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-white text-[#0F294A] hover:bg-cyan-50 text-xs sm:text-sm font-bold transition whitespace-nowrap">
-                        Job seekers
+                    <button type="button" onclick="showJobSeekerView()" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-white text-[#0F294A] hover:bg-cyan-50 text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
+                        <span class="hidden sm:inline">Job seekers</span>
+                        <span class="sm:hidden">Jobs</span>
                     </button>
                 </div>
             </div>
@@ -306,9 +388,19 @@
                     <p class="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
                         Post remote roles in minutes, reach qualified candidates across the US, Europe, Africa, and Asia, and manage applicants in one place.
                     </p>
+                    <div id="emp-auth-status-banner" class="hidden rounded-2xl border border-amber-300/40 bg-amber-400/10 px-4 py-3 text-xs text-amber-100 flex flex-wrap items-center justify-between gap-3">
+                        <span id="emp-auth-status-text">Your employer account requires backend authorization before you can post jobs.</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="requestBackendEmployerAuthorization()" class="px-3 py-1.5 rounded-lg bg-[#00A8D6] text-[#0F294A] font-bold">Request Approval</button>
+                            <button type="button" onclick="refreshEmployerAuthorizationFromBackend()" class="px-3 py-1.5 rounded-lg border border-white/30 text-white font-bold">Refresh Status</button>
+                        </div>
+                    </div>
                     <div class="flex flex-wrap items-center gap-3 pt-2">
                         <button type="button" onclick="handlePostJobClick()" class="bg-[#00A8D6] hover:bg-cyan-400 text-[#0F294A] font-extrabold px-7 py-3.5 rounded-xl text-sm transition shadow-lg">
                             Post a job
+                        </button>
+                        <button type="button" id="emp-hero-profile-btn" onclick="openApplicationsDashboard()" class="hidden border border-white/30 hover:bg-white/10 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition">
+                            Applications Inbox
                         </button>
                     </div>
                 </div>
@@ -331,12 +423,13 @@
                             <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i><span>Review and organize applications from your inbox</span></li>
                         </ul>
                         <div class="flex flex-col gap-2.5 pt-2">
-                        <button type="button" onclick="openEmployerProfileModal()" class="w-full border border-slate-300 hover:bg-slate-50 text-[#0F294A] font-bold py-3 rounded-xl text-sm transition">
-                            Employer Profile
-                        </button>
-                        <button type="button" onclick="openSuperAdminModal()" class="w-full border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold py-2.5 rounded-xl text-xs transition">
-                            <i class="fa-solid fa-key mr-1"></i> Youngtm Admin Override
-                        </button>
+                            <button type="button" id="emp-card-profile-btn" onclick="openEmployerProfileModal()" class="hidden w-full border border-slate-300 hover:bg-slate-50 text-[#0F294A] font-bold py-3 rounded-xl text-sm transition">
+                                Employer Profile
+                            </button>
+                            <button type="button" onclick="openSuperAdminModal()" class="w-full border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold py-2.5 rounded-xl text-xs transition">
+                                <i class="fa-solid fa-key mr-1"></i> Youngtm Admin Override
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -388,8 +481,177 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
                 <p>RemotePath for Employers</p>
                 <div class="flex items-center gap-4 font-semibold">
+                    <button type="button" onclick="showAboutPage()" class="hover:text-[#0F294A]">About</button>
                     <button type="button" onclick="showJobSeekerView()" class="hover:text-[#0F294A]">For job seekers</button>
                     <button type="button" onclick="openSupportModal()" class="hover:text-[#0F294A]">Help &amp; Support</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: ABOUT PAGE                                                  -->
+    <!-- =================================================================== -->
+    <div id="about-page" class="hidden min-h-screen flex flex-col bg-white">
+        <header class="sticky top-0 z-40 bg-white border-b border-slate-200 overflow-x-clip">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+                <div class="flex items-center gap-3 xl:gap-6 min-w-0">
+                    <button type="button" onclick="showJobSeekerView()" class="flex items-center gap-2 text-left group shrink-0">
+                        <img
+                            src="Remotepath jslogo.png"
+                            alt="RemotePath"
+                            class="h-7 sm:h-9 lg:h-10 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-[1.02]"
+                            onerror="this.classList.add('hidden'); document.getElementById('about-logo-fallback').classList.remove('hidden');"
+                        >
+                        <span id="about-logo-fallback" class="hidden text-base sm:text-xl lg:text-2xl font-extrabold tracking-tight leading-none whitespace-nowrap">
+                            <span class="text-[#0F294A]">Remote</span><span class="text-[#00A8D6]">Path</span>
+                        </span>
+                    </button>
+                    <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-sm font-semibold text-slate-600 shrink-0">
+                        <button type="button" onclick="showJobSeekerView()" class="hover:text-[#0F294A] transition whitespace-nowrap">Find jobs</button>
+                        <button type="button" id="about-nav-my-resume" onclick="openCandidateProfileModal()" class="hidden hover:text-[#0F294A] transition whitespace-nowrap">My Resume</button>
+                        <button type="button" onclick="showAboutPage()" class="text-[#0F294A] font-bold hover:text-[#00A8D6] transition whitespace-nowrap">About</button>
+                    </nav>
+                </div>
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <button type="button" onclick="showJobSeekerView()" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs sm:text-sm font-bold text-[#0F294A] transition whitespace-nowrap shrink-0">
+                        <span class="hidden sm:inline">Browse jobs</span>
+                        <span class="sm:hidden">Jobs</span>
+                    </button>
+                    <button type="button" onclick="showEmployersPage()" class="hidden sm:inline-flex px-3 lg:px-4 py-2 rounded-xl bg-[#0F294A] hover:bg-[#183d6e] text-white text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0">
+                        <span>Employers</span>
+                        <span class="hidden lg:inline">&nbsp;/ Post Job</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- About Hero -->
+        <section class="relative bg-[#0F294A] text-white overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#10E5A5] bg-white/10 border border-white/15 px-3 py-1 rounded-full">About RemotePath</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+                        Connecting global talent with <span class="text-[#00A8D6]">verified remote</span> careers.
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
+                        We believe where you live shouldn't limit where you work. RemotePath bridges skilled professionals across the US, Europe, Africa, and Asia with forward-thinking companies building distributed teams.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button type="button" onclick="showJobSeekerView()" class="bg-[#00A8D6] hover:bg-cyan-400 text-[#0F294A] font-extrabold px-6 py-3 rounded-xl text-sm transition shadow-lg">
+                            Explore open roles
+                        </button>
+                        <button type="button" onclick="showEmployersPage()" class="border border-white/30 hover:bg-white/10 text-white font-bold px-6 py-3 rounded-xl text-sm transition">
+                            Hire remote talent
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/15 aspect-[16/10] bg-slate-800">
+                        <img src="RemotePath IMG2.jpeg" alt="Remote professional working on laptop and phone from a sunny outdoor cafe" class="w-full h-full object-cover object-top" data-fallback-idx="0">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Stats Strip -->
+        <section class="bg-slate-50 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="space-y-1">
+                    <p class="text-2xl sm:text-3xl font-extrabold text-[#0F294A]">4 Regions</p>
+                    <p class="text-xs font-semibold text-slate-500">US, Europe, Africa &amp; Asia</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-2xl sm:text-3xl font-extrabold text-[#00A8D6]">100%</p>
+                    <p class="text-xs font-semibold text-slate-500">Remote-First Opportunities</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-2xl sm:text-3xl font-extrabold text-[#0F294A]">Verified</p>
+                    <p class="text-xs font-semibold text-slate-500">Employer Review Process</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600">Free</p>
+                    <p class="text-xs font-semibold text-slate-500">For Job Seekers Worldwide</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Story / Collaboration Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 order-2 lg:order-1">
+                <div class="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 aspect-[16/10] bg-slate-100">
+                    <img src="RemotePath IMG3.jpeg" alt="Smiling remote team member on a video call with colleagues from a bright home office" class="w-full h-full object-cover object-top" data-fallback-idx="1">
+                </div>
+            </div>
+            <div class="lg:col-span-6 order-1 lg:order-2 space-y-5">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#00A8D6]">Our Mission</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F294A] leading-tight">
+                    Work from anywhere, collaborate like you're in the same room.
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Finding legitimate remote jobs shouldn't mean wading through expired listings, vague location rules, or spam. We built RemotePath to make remote hiring transparent—clearly highlighting salary ranges, timezone alignment, and direct application links.
+                </p>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Whether you're a software engineer working from a sunlit café, a product designer collaborating over video from home, or a growing startup hiring across continents, RemotePath gives you one clean place to connect.
+                </p>
+            </div>
+        </section>
+
+        <!-- Core Values Grid -->
+        <section class="bg-slate-50 border-t border-slate-200 py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F294A]">What we stand for</h2>
+                    <p class="text-sm text-slate-500">Three principles that guide every listing and feature on RemotePath.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-sm">
+                        <div class="w-11 h-11 rounded-2xl bg-cyan-50 text-[#00A8D6] flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-base font-extrabold text-[#0F294A]">Trust &amp; Verification</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Every employer account goes through verification before publishing so candidates can apply with confidence.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-sm">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-earth-africa"></i>
+                        </div>
+                        <h3 class="text-base font-extrabold text-[#0F294A]">Borderless Access</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Great talent exists everywhere. We spotlight roles open across the US, Americas, Europe, Africa, and Asia.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-sm">
+                        <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-[#0F294A] flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="text-base font-extrabold text-[#0F294A]">Fast &amp; Transparent</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Clear salary ranges, upfront timezone notes, and simple one-click resume applications—no clutter.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom CTA -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="bg-[#0F294A] text-white rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+                <div class="space-y-2 text-center md:text-left">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Ready to take your next step?</h2>
+                    <p class="text-sm text-slate-300 max-w-lg">Browse verified remote roles today or reach out to our team if you have any questions.</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+                    <button type="button" onclick="showJobSeekerView()" class="bg-[#00A8D6] hover:bg-cyan-400 text-[#0F294A] font-extrabold px-6 py-3 rounded-xl text-sm transition">Find jobs</button>
+                    <button type="button" onclick="openSupportModal()" class="border border-white/30 hover:bg-white/10 text-white font-bold px-6 py-3 rounded-xl text-sm transition">Contact us</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-slate-200 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="about-footer-year"></span> <strong class="text-[#0F294A]">RemotePath</strong>. All rights reserved.</p>
+                <div class="flex flex-wrap items-center gap-4 font-semibold">
+                    <button type="button" onclick="showJobSeekerView()" class="hover:text-[#0F294A]">Find jobs</button>
+                    <button type="button" onclick="showEmployersPage()" class="hover:text-[#0F294A]">For Employers</button>
+                    <button type="button" onclick="openSupportModal()" class="hover:text-[#0F294A]">Contact &amp; Support</button>
                 </div>
             </div>
         </footer>
@@ -464,7 +726,7 @@
                     <button type="submit" class="w-full bg-[#0F294A] hover:bg-[#183d6e] text-white font-bold py-3 rounded-xl text-sm transition">Create Account</button>
                 </form>
 
-                <!-- Step 2: 6-Digit Confirmation Code (Sign In & Create Account) -->
+                <!-- Step 2: 6-Digit Confirmation Code -->
                 <form id="auth-code-form" onsubmit="handleCandidateCodeSubmit(event)" class="hidden space-y-4">
                     <div class="flex flex-col items-center text-center space-y-1.5">
                         <div class="w-11 h-11 rounded-2xl bg-cyan-50 text-[#00A8D6] flex items-center justify-center text-lg">
@@ -474,9 +736,7 @@
                         <p class="text-xs text-slate-600 leading-relaxed">
                             We sent a 6-digit security code to <strong id="auth-code-email-display" class="text-[#0F294A]"></strong>.
                         </p>
-                        <button type="button" onclick="backToCandidateAuthForm()" class="text-xs font-bold text-[#00A8D6] hover:underline">
-                            Back
-                        </button>
+                        <button type="button" onclick="backToCandidateAuthForm()" class="text-xs font-bold text-[#00A8D6] hover:underline">Back</button>
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">6-digit code <span class="text-rose-500">*</span></label>
@@ -918,187 +1178,109 @@
         // -----------------------------------------------------------------
         // 1. STATE & SEED DATA
         // -----------------------------------------------------------------
-        const ADMIN_PASSCODE = "Admin123";
         const SUPER_ADMIN_ACCOUNT = "Youngtm";
         const SUPER_ADMIN_PASSWORD = "Admin123";
         const EMPLOYER_AUTH_ENDPOINT = "/api/employers/authorization";
-        let supportEmailAddress = "support@remotepath.io";
+        const supportEmailAddress = "support@remotepath.io";
         let isRecruiterUnlocked = false;
         let currentCategory = "all";
         let currentSort = "newest";
         let savedOnlyFilter = false;
+        let currentPage = 1;
+        const JOBS_PER_PAGE = 5;
         let activeJobId = null;
 
-        let currentUser = JSON.parse(localStorage.getItem("rp_user") || "null");
+        function safeJsonParse(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        let currentUser = safeJsonParse("rp_user", null);
         let pendingCandidateAuth = null;
         let pendingCandidateCode = "";
-        let employerAccount = JSON.parse(localStorage.getItem("rp_employer") || "null");
-        let superAdminSession = JSON.parse(sessionStorage.getItem("rp_super_admin") || "null");
+        let employerAccount = safeJsonParse("rp_employer", null);
+        let superAdminSession = null;
+        try {
+            const rawSA = sessionStorage.getItem("rp_super_admin");
+            superAdminSession = rawSA ? JSON.parse(rawSA) : null;
+        } catch {}
         let pendingEmployerEmail = "";
         let pendingEmployerCode = "";
-        let savedJobs = JSON.parse(localStorage.getItem("rp_saved_jobs") || "[]");
-        let candidateProfile = JSON.parse(localStorage.getItem("rp_profile") || "{}");
-        let applications = JSON.parse(localStorage.getItem("rp_applications") || "[]");
+        let savedJobs = safeJsonParse("rp_saved_jobs", []);
+        let candidateProfile = safeJsonParse("rp_profile", {});
+        let applications = safeJsonParse("rp_applications", []);
 
         let candPdfData = null;
         let applyPdfData = null;
 
         const defaultJobs = [
-            {
-                id: "job-1",
-                title: "Senior Frontend Engineer (React / TypeScript)",
-                company: "CloudScale Labs",
-                region: "us",
-                locationLabel: "Remote — United States (EST/PST)",
-                category: "Engineering",
-                salary: "$135,000 - $165,000 / yr",
-                salaryNum: 165000,
-                type: "Full-time",
-                postedAt: "2h ago",
-                timestamp: Date.now() - 2 * 3600 * 1000,
-                urgent: true,
-                description: "Build fast, accessible web interfaces for a globally distributed SaaS analytics platform. You will collaborate directly with product designers and backend engineers in async sprints.",
-                requirements: [
-                    "4+ years of production React & TypeScript experience",
-                    "Strong command of Tailwind CSS and responsive UI design",
-                    "Experience with REST/GraphQL APIs and performance tuning",
-                    "Clear written communication for async remote teamwork"
-                ]
-            },
-            {
-                id: "job-2",
-                title: "Product Designer (UI/UX & Design Systems)",
-                company: "Northstar Digital",
-                region: "all",
-                locationLabel: "Remote — Anywhere",
-                category: "Design",
-                salary: "$95,000 - $125,000 / yr",
-                salaryNum: 125000,
-                type: "Full-time",
-                postedAt: "5h ago",
-                timestamp: Date.now() - 5 * 3600 * 1000,
-                urgent: true,
-                description: "Shape the end-to-end candidate and employer experience across web and mobile. Own our Figma component library and partner with engineering during implementation.",
-                requirements: [
-                    "3+ years designing B2B or marketplace web apps",
-                    "Expert proficiency in Figma, prototyping, and responsive grids",
-                    "Portfolio demonstrating clear problem-solving and visual craft"
-                ]
-            },
-            {
-                id: "job-3",
-                title: "Customer Success & Technical Support Specialist",
-                company: "ClearDesk SaaS",
-                region: "europe",
-                locationLabel: "Remote — Europe & Africa (GMT/CET/WAT)",
-                category: "Support",
-                salary: "$48,000 - $65,000 / yr",
-                salaryNum: 65000,
-                type: "Full-time",
-                postedAt: "1d ago",
-                timestamp: Date.now() - 24 * 3600 * 1000,
-                urgent: false,
-                description: "Help distributed teams onboard smoothly onto ClearDesk. Troubleshoot account workflows, write concise help-center guides, and escalate bugs with clean reproduction steps.",
-                requirements: [
-                    "2+ years in SaaS customer support or technical success",
-                    "Excellent written and spoken English",
-                    "Comfortable working in GMT, CET, or WAT overlapping hours"
-                ]
-            },
-            {
-                id: "job-4",
-                title: "Growth Marketing Manager (B2B SaaS)",
-                company: "MetricPulse",
-                region: "americas",
-                locationLabel: "Remote — Americas",
-                category: "Marketing",
-                salary: "$90,000 - $115,000 / yr",
-                salaryNum: 115000,
-                type: "Full-time",
-                postedAt: "2d ago",
-                timestamp: Date.now() - 48 * 3600 * 1000,
-                urgent: false,
-                description: "Lead SEO, lifecycle email campaigns, and paid acquisition experiments to drive qualified sign-ups for our remote team productivity suite.",
-                requirements: [
-                    "3+ years in B2B SaaS growth or demand generation",
-                    "Hands-on experience with GA4, HubSpot, and A/B testing",
-                    "Data-driven mindset with strong copywriting skills"
-                ]
-            },
-            {
-                id: "job-5",
-                title: "Product Manager — Remote Hiring Workflows",
-                company: "TalentBridge Global",
-                region: "all",
-                locationLabel: "Remote — Anywhere",
-                category: "Product",
-                salary: "$120,000 - $145,000 / yr",
-                salaryNum: 145000,
-                type: "Full-time",
-                postedAt: "3d ago",
-                timestamp: Date.now() - 72 * 3600 * 1000,
-                urgent: false,
-                description: "Define the roadmap for candidate onboarding, resume parsing, and recruiter inbox automation. Work closely with global customers to ship high-impact features.",
-                requirements: [
-                    "3+ years managing SaaS or marketplace products",
-                    "Strong user research and prioritization skills",
-                    "Experience collaborating with remote engineering squads"
-                ]
-            }
+            { id: "job-1", title: "Senior Frontend Engineer (React / TypeScript)", company: "CloudScale Labs", region: "us", locationLabel: "Remote — United States (EST/PST)", category: "Engineering", salary: "$135,000 - $165,000 / yr", salaryNum: 165000, type: "Full-time", postedAt: "2h ago", timestamp: Date.now() - 2 * 3600 * 1000, urgent: true, description: "Build fast, accessible web interfaces for a globally distributed SaaS analytics platform. You will collaborate directly with product designers and backend engineers in async sprints.", requirements: ["4+ years of production React & TypeScript experience", "Strong command of Tailwind CSS and responsive UI design", "Experience with REST/GraphQL APIs and performance tuning"] },
+            { id: "job-2", title: "Product Designer (UI/UX & Design Systems)", company: "Northstar Digital", region: "all", locationLabel: "Remote — Anywhere", category: "Design", salary: "$95,000 - $125,000 / yr", salaryNum: 125000, type: "Full-time", postedAt: "5h ago", timestamp: Date.now() - 5 * 3600 * 1000, urgent: true, description: "Shape the end-to-end candidate and employer experience across web and mobile. Own our Figma component library and partner with engineering during implementation.", requirements: ["3+ years designing B2B or marketplace web apps", "Expert proficiency in Figma, prototyping, and responsive grids"] },
+            { id: "job-3", title: "Customer Success & Technical Support Specialist", company: "ClearDesk SaaS", region: "europe", locationLabel: "Remote — Europe & Africa (GMT/CET/WAT)", category: "Support", salary: "$48,000 - $65,000 / yr", salaryNum: 65000, type: "Full-time", postedAt: "1d ago", timestamp: Date.now() - 24 * 3600 * 1000, urgent: false, description: "Help distributed teams onboard smoothly onto ClearDesk. Troubleshoot account workflows, write concise help-center guides, and escalate bugs with clean reproduction steps.", requirements: ["2+ years in SaaS customer support or technical success", "Excellent written and spoken English"] },
+            { id: "job-4", title: "Growth Marketing Manager (B2B SaaS)", company: "MetricPulse", region: "americas", locationLabel: "Remote — Americas", category: "Marketing", salary: "$90,000 - $115,000 / yr", salaryNum: 115000, type: "Full-time", postedAt: "2d ago", timestamp: Date.now() - 48 * 3600 * 1000, urgent: false, description: "Lead SEO, lifecycle email campaigns, and paid acquisition experiments to drive qualified sign-ups for our remote team productivity suite.", requirements: ["3+ years in B2B SaaS growth or demand generation", "Hands-on experience with GA4, HubSpot, and A/B testing"] },
+            { id: "job-5", title: "Product Manager — Remote Hiring Workflows", company: "TalentBridge Global", region: "all", locationLabel: "Remote — Anywhere", category: "Product", salary: "$120,000 - $145,000 / yr", salaryNum: 145000, type: "Full-time", postedAt: "3d ago", timestamp: Date.now() - 72 * 3600 * 1000, urgent: false, description: "Define the roadmap for candidate onboarding, resume parsing, and recruiter inbox automation. Work closely with global customers to ship high-impact features.", requirements: ["3+ years managing SaaS or marketplace products", "Strong user research and prioritization skills"] },
+            { id: "job-6", title: "Full-Stack Developer (Node.js / Next.js)", company: "VectorGrid Cloud", region: "all", locationLabel: "Remote — Anywhere", category: "Engineering", salary: "$110,000 - $140,000 / yr", salaryNum: 140000, type: "Full-time", postedAt: "3d ago", timestamp: Date.now() - 78 * 3600 * 1000, urgent: true, description: "Develop scalable APIs and responsive customer dashboards for a developer infrastructure platform used by teams across 40+ countries.", requirements: ["3+ years with Node.js, PostgreSQL, and Next.js", "Solid understanding of authentication and REST APIs"] },
+            { id: "job-7", title: "Backend Engineer (Python / Django)", company: "PayFlow Global", region: "europe", locationLabel: "Remote — Europe & Africa (GMT/CET/WAT)", category: "Engineering", salary: "$85,000 - $115,000 / yr", salaryNum: 115000, type: "Full-time", postedAt: "4d ago", timestamp: Date.now() - 96 * 3600 * 1000, urgent: false, description: "Build reliable payment settlement pipelines and webhook integrations powering cross-border payroll for remote startups.", requirements: ["3+ years building production APIs with Python & Django/FastAPI", "Experience with relational databases and queues"] },
+            { id: "job-8", title: "UX Researcher (Remote Product Discovery)", company: "Loomis Health Tech", region: "us", locationLabel: "Remote — United States (EST/CST)", category: "Design", salary: "$100,000 - $125,000 / yr", salaryNum: 125000, type: "Full-time", postedAt: "4d ago", timestamp: Date.now() - 102 * 3600 * 1000, urgent: false, description: "Lead qualitative interviews, usability testing, and survey analysis to guide product decisions for telehealth providers and patients.", requirements: ["3+ years in applied UX research for digital products", "Strong synthesis skills translating insights into action"] },
+            { id: "job-9", title: "DevOps & Cloud Engineer (AWS / Terraform)", company: "Stratos Data Systems", region: "americas", locationLabel: "Remote — Americas", category: "Engineering", salary: "$125,000 - $155,000 / yr", salaryNum: 155000, type: "Full-time", postedAt: "5d ago", timestamp: Date.now() - 120 * 3600 * 1000, urgent: true, description: "Automate CI/CD pipelines, manage Kubernetes clusters, and harden cloud security across multi-region AWS environments.", requirements: ["4+ years with AWS, Docker, Kubernetes, and Terraform", "Proven track record improving uptime"] },
+            { id: "job-10", title: "Content Marketing Strategist (Tech & SaaS)", company: "BrightLoop Analytics", region: "all", locationLabel: "Remote — Anywhere", category: "Marketing", salary: "$65,000 - $88,000 / yr", salaryNum: 88000, type: "Full-time", postedAt: "5d ago", timestamp: Date.now() - 130 * 3600 * 1000, urgent: false, description: "Own our editorial calendar, SEO long-form guides, and customer case studies that turn organic traffic into qualified product demos.", requirements: ["2+ years writing B2B SaaS or technical marketing content", "Working knowledge of on-page SEO"] },
+            { id: "job-11", title: "Technical Support Engineer (APIs & Integrations)", company: "HookSync", region: "asia", locationLabel: "Remote — Asia & Middle East", category: "Support", salary: "$55,000 - $75,000 / yr", salaryNum: 75000, type: "Full-time", postedAt: "6d ago", timestamp: Date.now() - 144 * 3600 * 1000, urgent: false, description: "Resolve complex webhook, SDK, and authentication tickets for enterprise developers integrating HookSync into their stack.", requirements: ["2+ years in developer support or solutions engineering", "Comfort reading JSON and REST API logs"] },
+            { id: "job-12", title: "Mobile App Developer (Flutter / Dart)", company: "KoloPay Digital", region: "africa", locationLabel: "Remote — Africa (WAT/CAT/EAT)", category: "Engineering", salary: "$60,000 - $85,000 / yr", salaryNum: 85000, type: "Full-time", postedAt: "6d ago", timestamp: Date.now() - 150 * 3600 * 1000, urgent: true, description: "Ship smooth, offline-first iOS and Android banking experiences using Flutter for fast-growing mobile commerce users.", requirements: ["3+ years building cross-platform apps with Flutter", "Published apps on Google Play or App Store"] },
+            { id: "job-13", title: "Brand & Motion Designer", company: "Kinetic Studio", region: "europe", locationLabel: "Remote — Europe", category: "Design", salary: "$72,000 - $94,000 / yr", salaryNum: 94000, type: "Full-time", postedAt: "1w ago", timestamp: Date.now() - 168 * 3600 * 1000, urgent: false, description: "Craft product launch visuals, short motion explainers, and social campaign assets for modern SaaS and AI startups.", requirements: ["3+ years in brand identity or motion design", "Proficiency in Figma and After Effects"] },
+            { id: "job-14", title: "Senior Product Analyst (SQL & BI)", company: "PulseMetric", region: "us", locationLabel: "Remote — United States", category: "Product", salary: "$112,000 - $138,000 / yr", salaryNum: 138000, type: "Full-time", postedAt: "1w ago", timestamp: Date.now() - 175 * 3600 * 1000, urgent: false, description: "Partner with product managers to design A/B tests, model user retention funnels, and build self-serve Looker/Amplitude dashboards.", requirements: ["3+ years in product analytics or BI", "Advanced SQL and dbt experience"] },
+            { id: "job-15", title: "Performance Marketing Specialist (Paid Social)", company: "CartLift Commerce", region: "all", locationLabel: "Remote — Anywhere", category: "Marketing", salary: "$58,000 - $80,000 / yr", salaryNum: 80000, type: "Full-time", postedAt: "1w ago", timestamp: Date.now() - 185 * 3600 * 1000, urgent: false, description: "Manage Meta, LinkedIn, and Google Search ad budgets, testing creative angles and landing pages to lower CAC profitably.", requirements: ["2+ years managing paid acquisition campaigns", "Conversion tracking and ROAS reporting"] }
         ];
 
-        let jobs = JSON.parse(localStorage.getItem("rp_jobs") || "null") || defaultJobs;
+        function initSeededJobs() {
+            const stored = safeJsonParse("rp_jobs", null);
+            if (!Array.isArray(stored) || stored.length < defaultJobs.length) {
+                try { localStorage.setItem("rp_jobs", JSON.stringify(defaultJobs)); } catch {}
+                return [...defaultJobs];
+            }
+            return stored;
+        }
 
-        // US-first World Location & Timezone Directory
+        let jobs = initSeededJobs();
+
         const WORLD_LOCATIONS = [
-            // United States (Primary Focus)
             "New York, NY, USA — EST / UTC-5",
             "Atlanta, GA, USA — EST / UTC-5",
-            "Miami, FL, USA — EST / UTC-5",
-            "Washington, D.C., USA — EST / UTC-5",
-            "Boston, MA, USA — EST / UTC-5",
-            "Chicago, IL, USA — CST / UTC-6",
             "Austin, TX, USA — CST / UTC-6",
-            "Dallas, TX, USA — CST / UTC-6",
-            "Houston, TX, USA — CST / UTC-6",
+            "Chicago, IL, USA — CST / UTC-6",
             "Denver, CO, USA — MST / UTC-7",
-            "Phoenix, AZ, USA — MST / UTC-7",
-            "Los Angeles, CA, USA — PST / UTC-8",
             "San Francisco, CA, USA — PST / UTC-8",
             "Seattle, WA, USA — PST / UTC-8",
-            // Americas
             "Toronto, Canada — EST / UTC-5",
-            "Vancouver, Canada — PST / UTC-8",
-            "Mexico City, Mexico — CST / UTC-6",
-            "São Paulo, Brazil — BRT / UTC-3",
-            "Buenos Aires, Argentina — ART / UTC-3",
-            // Europe
             "London, United Kingdom — GMT / UTC+0",
-            "Dublin, Ireland — GMT / UTC+0",
             "Berlin, Germany — CET / UTC+1",
-            "Amsterdam, Netherlands — CET / UTC+1",
-            "Paris, France — CET / UTC+1",
-            "Madrid, Spain — CET / UTC+1",
-            "Warsaw, Poland — CET / UTC+1",
-            // Africa
-            "Abuja, Nigeria — WAT / UTC+1",
             "Lagos, Nigeria — WAT / UTC+1",
-            "Accra, Ghana — GMT / UTC+0",
             "Nairobi, Kenya — EAT / UTC+3",
-            "Johannesburg, South Africa — SAST / UTC+2",
             "Cape Town, South Africa — SAST / UTC+2",
-            "Cairo, Egypt — EET / UTC+2",
-            // Asia & Middle East
             "Dubai, UAE — GST / UTC+4",
             "Bengaluru, India — IST / UTC+5:30",
-            "Mumbai, India — IST / UTC+5:30",
             "Singapore — SGT / UTC+8",
-            "Manila, Philippines — PHT / UTC+8",
-            "Tokyo, Japan — JST / UTC+9",
-            // Oceania
-            "Sydney, Australia — AEST / UTC+10",
-            "Auckland, New Zealand — NZST / UTC+12"
+            "Sydney, Australia — AEST / UTC+10"
         ];
+
+        // Clean SVG fallbacks so images never leave broken boxes in preview
+        const FALLBACK_IMAGES = [
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='1000' viewBox='0 0 800 1000'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F294A'/%3E%3Cstop offset='100%25' stop-color='%2300A8D6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='1000' fill='url(%23g)'/%3E%3Ctext x='50%25' y='47%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-size='34' font-weight='800'%3ERemotePath%3C/text%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23E0F2FE' font-family='Inter,sans-serif' font-size='20'%3EWork From Anywhere%3C/text%3E%3C/svg%3E",
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='1000' viewBox='0 0 800 1000'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F294A'/%3E%3Cstop offset='100%25' stop-color='%2310E5A5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='1000' fill='url(%23g)'/%3E%3Ctext x='50%25' y='47%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-size='34' font-weight='800'%3EDistributed Teams%3C/text%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23ECFDF5' font-family='Inter,sans-serif' font-size='20'%3EAsync Global Collaboration%3C/text%3E%3C/svg%3E"
+        ];
+
+        function initImageFallbacks() {
+            document.querySelectorAll("img[data-fallback-idx]").forEach(img => {
+                const idx = Number(img.dataset.fallbackIdx || 0);
+                img.addEventListener("error", function onErr() {
+                    img.removeEventListener("error", onErr);
+                    img.src = FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length];
+                });
+            });
+        }
 
         // -----------------------------------------------------------------
         // 2. UI HELPERS: TOASTS, MODALS, VIEWS & MOBILE MENU
@@ -1122,60 +1304,72 @@
             }, 3500);
         }
 
-        function openModal(id) {
-            const el = document.getElementById(id);
-            if (el) el.classList.remove("hidden");
-        }
-
-        function closeModal(id) {
-            const el = document.getElementById(id);
-            if (el) el.classList.add("hidden");
-        }
+        function openModal(id) { document.getElementById(id)?.classList.remove("hidden"); }
+        function closeModal(id) { document.getElementById(id)?.classList.add("hidden"); }
 
         function closeAllTopOverlays() {
-            const modals = [
-                "employer-auth-modal",
-                "employer-profile-modal",
-                "super-admin-modal",
-                "recruiter-dashboard-modal",
-                "recruiter-auth-modal",
-                "job-modal",
-                "candidate-profile-modal",
-                "auth-modal",
-                "support-modal"
-            ];
-            modals.forEach(closeModal);
+            ["employer-auth-modal", "employer-profile-modal", "super-admin-modal", "recruiter-dashboard-modal", "job-modal", "candidate-profile-modal", "auth-modal", "support-modal"].forEach(closeModal);
             closeMobileJobSheet();
         }
 
         function showJobSeekerView() {
             document.getElementById("employers-page")?.classList.add("hidden");
+            document.getElementById("about-page")?.classList.add("hidden");
             document.getElementById("job-seeker-view")?.classList.remove("hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function showEmployersPage() {
             document.getElementById("job-seeker-view")?.classList.add("hidden");
+            document.getElementById("about-page")?.classList.add("hidden");
             document.getElementById("employers-page")?.classList.remove("hidden");
             updateEmployerUI();
             renderEmployerJobsList();
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
+        function showAboutPage() {
+            document.getElementById("job-seeker-view")?.classList.add("hidden");
+            document.getElementById("employers-page")?.classList.add("hidden");
+            document.getElementById("about-page")?.classList.remove("hidden");
+            const yearEl = document.getElementById("about-footer-year");
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
         function toggleMobileMenu() {
-            document.getElementById("mobile-menu")?.classList.toggle("hidden");
+            const menu = document.getElementById("mobile-menu");
+            if (!menu) return;
+            const willOpen = menu.classList.contains("hidden");
+            menu.classList.toggle("hidden");
+            syncMobileDrawerAuth(willOpen);
+        }
+
+        function syncMobileDrawerAuth(isMenuOpen = false) {
+            const mobileGuest = document.getElementById("mobile-auth-guest-controls");
+            if (!mobileGuest) return;
+            const shouldShow = Boolean(isMenuOpen && !currentUser);
+            mobileGuest.classList.toggle("hidden", !shouldShow);
+            mobileGuest.classList.toggle("flex", shouldShow);
+        }
+
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isPwd = input.type === "password";
+            input.type = isPwd ? "text" : "password";
+            const icon = btn?.querySelector("i");
+            if (icon) icon.className = isPwd ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
         }
 
         // -----------------------------------------------------------------
         // 3. SEARCH, FILTERS, SORTING & JOB FEED RENDERING
         // -----------------------------------------------------------------
-        function handleSearchSubmit(e) {
-            e.preventDefault();
-            applyFilters();
-        }
+        function handleSearchSubmit(e) { e.preventDefault(); applyFilters(); }
 
         function setQuickCategory(cat) {
             currentCategory = cat;
+            currentPage = 1;
             document.querySelectorAll(".cat-pill").forEach(btn => {
                 const active = btn.dataset.cat === cat;
                 btn.className = active
@@ -1187,22 +1381,21 @@
 
         function setSort(sort) {
             currentSort = sort;
-            document.getElementById("sort-newest").className = sort === "newest"
-                ? "font-bold text-[#0F294A] underline underline-offset-4"
-                : "font-semibold text-slate-500 hover:text-[#0F294A]";
-            document.getElementById("sort-salary").className = sort === "salary"
-                ? "font-bold text-[#0F294A] underline underline-offset-4"
-                : "font-semibold text-slate-500 hover:text-[#0F294A]";
+            currentPage = 1;
+            document.getElementById("sort-newest").className = sort === "newest" ? "font-bold text-[#0F294A] underline underline-offset-4" : "font-semibold text-slate-500 hover:text-[#0F294A]";
+            document.getElementById("sort-salary").className = sort === "salary" ? "font-bold text-[#0F294A] underline underline-offset-4" : "font-semibold text-slate-500 hover:text-[#0F294A]";
             renderJobs();
         }
 
         function toggleSavedFilter() {
             savedOnlyFilter = !savedOnlyFilter;
+            currentPage = 1;
             document.getElementById("saved-filter-chip")?.classList.toggle("hidden", !savedOnlyFilter);
             renderJobs();
         }
 
         function applyFilters() {
+            currentPage = 1;
             renderJobs();
         }
 
@@ -1210,42 +1403,49 @@
             document.getElementById("search-what").value = "";
             document.getElementById("search-where").value = "all";
             savedOnlyFilter = false;
+            currentPage = 1;
             document.getElementById("saved-filter-chip")?.classList.add("hidden");
             setQuickCategory("all");
+        }
+
+        function changeJobPage(delta) {
+            const totalPages = Math.max(1, Math.ceil(getFilteredJobs().length / JOBS_PER_PAGE));
+            const nextPage = Math.min(totalPages, Math.max(1, currentPage + delta));
+            if (nextPage === currentPage) return;
+            currentPage = nextPage;
+            renderJobs();
+            document.getElementById("job-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function goToJobPage(page) {
+            const totalPages = Math.max(1, Math.ceil(getFilteredJobs().length / JOBS_PER_PAGE));
+            if (page < 1 || page > totalPages || page === currentPage) return;
+            currentPage = page;
+            renderJobs();
+            document.getElementById("job-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
         function getFilteredJobs() {
             const q = (document.getElementById("search-what")?.value || "").trim().toLowerCase();
             const where = document.getElementById("search-where")?.value || "all";
 
-            let list = jobs.filter(job => {
+            const list = jobs.filter(job => {
                 if (savedOnlyFilter && !savedJobs.includes(job.id)) return false;
                 if (currentCategory !== "all" && job.category !== currentCategory) return false;
                 if (where !== "all" && job.region !== "all" && job.region !== where) return false;
-                if (q) {
-                    const hay = `${job.title} ${job.company} ${job.category} ${job.description}`.toLowerCase();
-                    if (!hay.includes(q)) return false;
-                }
+                if (q && !`${job.title} ${job.company} ${job.category} ${job.description}`.toLowerCase().includes(q)) return false;
                 return true;
             });
 
-            if (currentSort === "salary") {
-                list.sort((a, b) => (b.salaryNum || 0) - (a.salaryNum || 0));
-            } else {
-                list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-            }
+            if (currentSort === "salary") list.sort((a, b) => (b.salaryNum || 0) - (a.salaryNum || 0));
+            else list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
             return list;
         }
 
         function renderJobDetailMarkup(job) {
             const isSaved = savedJobs.includes(job.id);
             const reqHtml = (job.requirements || []).length
-                ? `<div class="space-y-2">
-                        <h3 class="text-sm font-bold text-[#0F294A]">Requirements</h3>
-                        <ul class="list-disc pl-5 space-y-1 text-sm text-slate-600">
-                            ${job.requirements.map(r => `<li>${r}</li>`).join("")}
-                        </ul>
-                   </div>`
+                ? `<div class="space-y-2"><h3 class="text-sm font-bold text-[#0F294A]">Requirements</h3><ul class="list-disc pl-5 space-y-1 text-sm text-slate-600">${job.requirements.map(r => `<li>${r}</li>`).join("")}</ul></div>`
                 : "";
 
             return `
@@ -1261,18 +1461,13 @@
                         <p class="text-sm font-extrabold text-emerald-700">${job.salary} <span class="text-xs font-semibold text-slate-500">&bull; ${job.type}</span></p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <button type="button" onclick="openApplyModal('${job.id}')" class="bg-[#0F294A] hover:bg-[#183d6e] text-white font-bold px-6 py-2.5 rounded-xl text-sm transition shadow-sm">
-                            Easily apply
-                        </button>
+                        <button type="button" onclick="openApplyModal('${job.id}')" class="bg-[#0F294A] hover:bg-[#183d6e] text-white font-bold px-6 py-2.5 rounded-xl text-sm transition shadow-sm">Easily apply</button>
                         ${job.applyUrl ? `<a href="${job.applyUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-cyan-50 hover:bg-cyan-100 text-[#0F294A] border border-cyan-200 font-bold px-4 py-2.5 rounded-xl text-sm transition"><i class="fa-solid fa-arrow-up-right-from-square text-xs text-[#00A8D6]"></i> Open Project Link</a>` : ""}
                         <button type="button" onclick="toggleSaveJob('${job.id}')" class="px-4 py-2.5 rounded-xl border ${isSaved ? "border-[#00A8D6] bg-cyan-50 text-[#00A8D6]" : "border-slate-300 text-slate-700 hover:bg-slate-50"} font-bold text-sm transition">
                             <i class="${isSaved ? "fa-solid" : "fa-regular"} fa-bookmark mr-1.5"></i>${isSaved ? "Saved" : "Save"}
                         </button>
                     </div>
-                    <div class="space-y-2">
-                        <h3 class="text-sm font-bold text-[#0F294A]">About the role</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">${job.description}</p>
-                    </div>
+                    <div class="space-y-2"><h3 class="text-sm font-bold text-[#0F294A]">About the role</h3><p class="text-sm text-slate-600 leading-relaxed">${job.description}</p></div>
                     ${reqHtml}
                 </div>
             `;
@@ -1283,26 +1478,35 @@
             const emptyEl = document.getElementById("empty-state");
             const countEl = document.getElementById("job-count");
             const desktopPane = document.getElementById("desktop-pane-content");
+            const paginationEl = document.getElementById("job-pagination");
+            const prevBtn = document.getElementById("page-prev-btn");
+            const nextBtn = document.getElementById("page-next-btn");
+            const pageNumbersEl = document.getElementById("page-numbers");
             if (!listEl) return;
 
             const filtered = getFilteredJobs();
+            const totalPages = Math.max(1, Math.ceil(filtered.length / JOBS_PER_PAGE));
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const startIdx = (currentPage - 1) * JOBS_PER_PAGE;
+            const pageJobs = filtered.slice(startIdx, startIdx + JOBS_PER_PAGE);
+
             if (countEl) {
-                countEl.textContent = `${filtered.length} remote ${filtered.length === 1 ? "job" : "jobs"}`;
+                countEl.textContent = filtered.length === 0 ? "0 remote jobs" : `Showing ${startIdx + 1}-${startIdx + pageJobs.length} of ${filtered.length} remote jobs`;
             }
 
             if (filtered.length === 0) {
                 listEl.innerHTML = "";
+                paginationEl?.classList.add("hidden");
                 emptyEl?.classList.remove("hidden");
                 if (desktopPane) desktopPane.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">Select a job to view details.</div>`;
                 return;
             }
 
             emptyEl?.classList.add("hidden");
-            if (!activeJobId || !filtered.some(j => j.id === activeJobId)) {
-                activeJobId = filtered[0].id;
-            }
+            if (!activeJobId || !pageJobs.some(j => j.id === activeJobId)) activeJobId = pageJobs[0].id;
 
-            listEl.innerHTML = filtered.map(job => {
+            listEl.innerHTML = pageJobs.map(job => {
                 const isActive = job.id === activeJobId;
                 const isSaved = savedJobs.includes(job.id);
                 return `
@@ -1326,10 +1530,21 @@
                 `;
             }).join("");
 
-            const activeJob = filtered.find(j => j.id === activeJobId) || filtered[0];
-            if (desktopPane && activeJob) {
-                desktopPane.innerHTML = renderJobDetailMarkup(activeJob);
+            if (paginationEl) {
+                paginationEl.classList.toggle("hidden", totalPages <= 1);
+                if (prevBtn) prevBtn.disabled = currentPage === 1;
+                if (nextBtn) nextBtn.disabled = currentPage === totalPages;
+                if (pageNumbersEl) {
+                    pageNumbersEl.innerHTML = Array.from({ length: totalPages }, (_, i) => {
+                        const page = i + 1;
+                        const active = page === currentPage;
+                        return `<button type="button" onclick="goToJobPage(${page})" class="w-8 h-8 rounded-lg text-xs font-bold transition ${active ? "bg-[#0F294A] text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"}">${page}</button>`;
+                    }).join("");
+                }
             }
+
+            const activeJob = pageJobs.find(j => j.id === activeJobId) || pageJobs[0];
+            if (desktopPane && activeJob) desktopPane.innerHTML = renderJobDetailMarkup(activeJob);
         }
 
         function selectJob(id) {
@@ -1345,9 +1560,7 @@
             }
         }
 
-        function closeMobileJobSheet() {
-            document.getElementById("mobile-job-sheet")?.classList.add("hidden");
-        }
+        function closeMobileJobSheet() { document.getElementById("mobile-job-sheet")?.classList.add("hidden"); }
 
         function toggleSaveJob(id) {
             if (savedJobs.includes(id)) {
@@ -1357,7 +1570,7 @@
                 savedJobs.push(id);
                 showToast("Job saved!", "success");
             }
-            localStorage.setItem("rp_saved_jobs", JSON.stringify(savedJobs));
+            try { localStorage.setItem("rp_saved_jobs", JSON.stringify(savedJobs)); } catch {}
             updateSavedBadge();
             renderJobs();
         }
@@ -1370,40 +1583,22 @@
         }
 
         // -----------------------------------------------------------------
-        // 4. LOCATION & TIMEZONE PICKER (Fixes ReferenceError)
+        // 4. LOCATION PICKER & PDF RESUME UPLOAD
         // -----------------------------------------------------------------
         function bindLocationPicker(inputId, dropdownId) {
             const input = document.getElementById(inputId);
             const dropdown = document.getElementById(dropdownId);
             if (!input || !dropdown) return;
-
             const renderOptions = (query = "") => {
                 const q = query.trim().toLowerCase();
-                const matches = q
-                    ? WORLD_LOCATIONS.filter(loc => loc.toLowerCase().includes(q))
-                    : WORLD_LOCATIONS;
-
-                if (matches.length === 0) {
-                    dropdown.classList.add("hidden");
-                    return;
-                }
-
-                dropdown.innerHTML = matches.map(loc => `
-                    <button type="button" class="w-full text-left px-3.5 py-2.5 text-xs hover:bg-cyan-50 text-slate-700 font-medium border-b border-slate-50 last:border-0 transition">
-                        ${loc}
-                    </button>
-                `).join("");
-
+                const matches = q ? WORLD_LOCATIONS.filter(loc => loc.toLowerCase().includes(q)) : WORLD_LOCATIONS;
+                if (!matches.length) { dropdown.classList.add("hidden"); return; }
+                dropdown.innerHTML = matches.map(loc => `<button type="button" class="w-full text-left px-3.5 py-2.5 text-xs hover:bg-cyan-50 text-slate-700 font-medium border-b border-slate-50 last:border-0 transition">${loc}</button>`).join("");
                 dropdown.querySelectorAll("button").forEach((btn, idx) => {
-                    btn.addEventListener("mousedown", e => {
-                        e.preventDefault();
-                        input.value = matches[idx];
-                        dropdown.classList.add("hidden");
-                    });
+                    btn.addEventListener("mousedown", e => { e.preventDefault(); input.value = matches[idx]; dropdown.classList.add("hidden"); });
                 });
                 dropdown.classList.remove("hidden");
             };
-
             input.addEventListener("focus", () => renderOptions(input.value));
             input.addEventListener("input", () => renderOptions(input.value));
             input.addEventListener("blur", () => setTimeout(() => dropdown.classList.add("hidden"), 150));
@@ -1413,11 +1608,7 @@
             const input = document.getElementById(inputId);
             if (!input) return;
             const current = input.value.trim();
-            if (!current) {
-                input.value = `Remote — ${tz}`;
-            } else if (!current.includes(tz)) {
-                input.value = `${current.split(" — ")[0]} — ${tz}`;
-            }
+            input.value = !current ? `Remote — ${tz}` : `${current.split(" — ")[0]} — ${tz}`;
             input.focus();
         }
 
@@ -1428,14 +1619,9 @@
                 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
                 input.value = `Remote — ${tz.replace(/_/g, " ")}`;
                 showToast(`Detected timezone: ${tz}`, "info");
-            } catch {
-                showToast("Could not detect timezone automatically.", "error");
-            }
+            } catch { showToast("Could not detect timezone automatically.", "error"); }
         }
 
-        // -----------------------------------------------------------------
-        // 5. PDF RESUME UPLOAD HELPERS
-        // -----------------------------------------------------------------
         function handlePdfUpload(event, prefix) {
             const file = event.target.files?.[0];
             if (!file) return;
@@ -1466,9 +1652,14 @@
         }
 
         // -----------------------------------------------------------------
-        // 6. CANDIDATE PROFILE & APPLICATIONS
+        // 5. CANDIDATE PROFILE, APPLICATIONS & AUTH
         // -----------------------------------------------------------------
         function openCandidateProfileModal() {
+            if (!currentUser) {
+                showToast("Please sign in to view or edit your resume.", "info");
+                openAuthModal("signin");
+                return;
+            }
             document.getElementById("cand-name").value = candidateProfile.name || (currentUser?.name || "");
             document.getElementById("cand-email").value = candidateProfile.email || (currentUser?.email || "");
             document.getElementById("cand-location").value = candidateProfile.location || "";
@@ -1489,7 +1680,7 @@
                 portfolio: document.getElementById("cand-portfolio").value.trim(),
                 resumeName: candPdfData?.name || candidateProfile.resumeName || ""
             };
-            localStorage.setItem("rp_profile", JSON.stringify(candidateProfile));
+            try { localStorage.setItem("rp_profile", JSON.stringify(candidateProfile)); } catch {}
             closeModal("candidate-profile-modal");
             showToast("Career profile saved!", "success");
         }
@@ -1519,7 +1710,7 @@
             e.preventDefault();
             const jobId = document.getElementById("apply-job-id").value;
             const job = jobs.find(j => j.id === jobId);
-            const app = {
+            applications.unshift({
                 id: "app-" + Date.now(),
                 jobId,
                 jobTitle: job ? `${job.title} (${job.company})` : "Remote Role",
@@ -1530,22 +1721,15 @@
                 resumeName: applyPdfData?.name || candidateProfile.resumeName || "",
                 note: document.getElementById("apply-note").value.trim(),
                 date: new Date().toLocaleDateString()
-            };
-            applications.unshift(app);
-            localStorage.setItem("rp_applications", JSON.stringify(applications));
+            });
+            try { localStorage.setItem("rp_applications", JSON.stringify(applications)); } catch {}
             e.target.reset();
             removePdfResume("apply");
             closeModal("job-modal");
             showToast("Application submitted successfully!", "success");
         }
 
-        // -----------------------------------------------------------------
-        // 7. CANDIDATE AUTH (SIGN IN / CREATE ACCOUNT / VERIFY)
-        // -----------------------------------------------------------------
-        function openAuthModal(tab = "signin") {
-            switchAuthTab(tab);
-            openModal("auth-modal");
-        }
+        function openAuthModal(tab = "signin") { switchAuthTab(tab); openModal("auth-modal"); }
 
         function switchAuthTab(tab) {
             const isSignIn = tab === "signin";
@@ -1553,14 +1737,10 @@
             document.getElementById("signup-form").classList.toggle("hidden", isSignIn);
             document.getElementById("auth-code-form")?.classList.add("hidden");
             document.getElementById("auth-modal-title").textContent = isSignIn ? "Sign in to RemotePath" : "Create your RemotePath account";
-            document.getElementById("tab-signin").className = isSignIn
-                ? "py-3 text-[#0F294A] border-b-2 border-[#00A8D6] bg-cyan-50/30"
-                : "py-3 text-slate-500 hover:text-[#0F294A]";
-            document.getElementById("tab-signup").className = !isSignIn
-                ? "py-3 text-[#0F294A] border-b-2 border-[#00A8D6] bg-cyan-50/30"
-                : "py-3 text-slate-500 hover:text-[#0F294A]";
-            document.getElementById("auth-alert")?.classList.add("hidden");
+            document.getElementById("tab-signin").className = isSignIn ? "py-3 text-[#0F294A] border-b-2 border-[#00A8D6] bg-cyan-50/30" : "py-3 text-slate-500 hover:text-[#0F294A]";
+            document.getElementById("tab-signup").className = !isSignIn ? "py-3 text-[#0F294A] border-b-2 border-[#00A8D6] bg-cyan-50/30" : "py-3 text-slate-500 hover:text-[#0F294A]";
         }
+
         function openCandidateCodeStep(mode, name, email) {
             pendingCandidateAuth = { mode, name, email };
             pendingCandidateCode = String(Math.floor(100000 + Math.random() * 900000));
@@ -1574,10 +1754,7 @@
             showToast(`Confirmation code sent to ${email} (Demo code: ${pendingCandidateCode})`, "info");
         }
 
-        function backToCandidateAuthForm() {
-            const mode = pendingCandidateAuth?.mode || "signin";
-            switchAuthTab(mode);
-        }
+        function backToCandidateAuthForm() { switchAuthTab(pendingCandidateAuth?.mode || "signin"); }
 
         function resendCandidateCode() {
             if (!pendingCandidateAuth?.email) return;
@@ -1595,12 +1772,8 @@
                 return;
             }
             errEl?.classList.add("hidden");
-            currentUser = {
-                name: pendingCandidateAuth.name,
-                email: pendingCandidateAuth.email,
-                verified: true
-            };
-            localStorage.setItem("rp_user", JSON.stringify(currentUser));
+            currentUser = { name: pendingCandidateAuth.name, email: pendingCandidateAuth.email, verified: true };
+            try { localStorage.setItem("rp_user", JSON.stringify(currentUser)); } catch {}
             const wasSignUp = pendingCandidateAuth.mode === "signup";
             pendingCandidateAuth = null;
             pendingCandidateCode = "";
@@ -1612,8 +1785,7 @@
         function handleSignIn(e) {
             e.preventDefault();
             const email = document.getElementById("signin-email").value.trim();
-            const name = email.split("@")[0] || "Candidate";
-            openCandidateCodeStep("signin", name, email);
+            openCandidateCodeStep("signin", email.split("@")[0] || "Candidate", email);
         }
 
         function handleSignUp(e) {
@@ -1632,7 +1804,6 @@
             if (val.length >= 8) score++;
             if (/[0-9]/.test(val) && /[a-zA-Z]/.test(val)) score++;
             if (/[^a-zA-Z0-9]/.test(val)) score++;
-
             const widths = ["w-0", "w-1/4", "w-2/4", "w-3/4", "w-full"];
             const colors = ["bg-slate-300", "bg-rose-500", "bg-amber-500", "bg-cyan-500", "bg-emerald-500"];
             const labels = ["Use 8+ characters with letters & numbers.", "Weak password", "Fair password", "Good password", "Strong password"];
@@ -1640,97 +1811,77 @@
             text.textContent = labels[score];
         }
 
-        function handleSignIn(e) {
-            e.preventDefault();
-            const email = document.getElementById("signin-email").value.trim();
-            const name = email.split("@")[0] || "Candidate";
-            currentUser = { name, email, verified: true };
-            localStorage.setItem("rp_user", JSON.stringify(currentUser));
-            updateAuthUI();
-            closeModal("auth-modal");
-            showToast(`Welcome back, ${name}!`, "success");
-        }
-
-        function handleSignUp(e) {
-            e.preventDefault();
-            const name = document.getElementById("signup-name").value.trim();
-            const email = document.getElementById("signup-email").value.trim();
-            currentUser = { name, email, verified: false };
-            localStorage.setItem("rp_user", JSON.stringify(currentUser));
-            updateAuthUI();
-            closeModal("auth-modal");
-            showToast(`Account created! Confirmation email queued for ${email}.`, "success");
-        }
-
         function handleSignOut() {
             currentUser = null;
             candPdfData = null;
             applyPdfData = null;
-            localStorage.removeItem("rp_user");
+            try { localStorage.removeItem("rp_user"); } catch {}
             updateAuthUI();
             showToast("Signed out.", "info");
         }
 
         function handleCandidateGoogleAuth() {
-            const email = currentUser?.email || "candidate.google@gmail.com";
-            const name = currentUser?.name || "Google User";
             currentUser = {
-                name,
-                email,
+                name: currentUser?.name || "Google User",
+                email: currentUser?.email || "candidate.google@gmail.com",
                 provider: "Google",
                 verified: true
             };
-            localStorage.setItem("rp_user", JSON.stringify(currentUser));
+            try { localStorage.setItem("rp_user", JSON.stringify(currentUser)); } catch {}
             updateAuthUI();
             closeModal("auth-modal");
             showToast("Signed in with Google!", "success");
         }
 
         function resendVerificationEmail() {
-            if (!currentUser) return;
-            showToast(`Verification email sent to ${currentUser.email}.`, "success");
+            if (currentUser) showToast(`Verification email sent to ${currentUser.email}.`, "success");
         }
 
         function updateAuthUI() {
             const guest = document.getElementById("auth-guest-controls");
             const user = document.getElementById("auth-user-controls");
             const verifyBadge = document.getElementById("verify-email-badge");
+            const navResume = document.getElementById("nav-my-resume");
+            const aboutResume = document.getElementById("about-nav-my-resume");
+            const mobileResume = document.getElementById("mobile-nav-my-resume");
             if (currentUser) {
                 guest?.classList.add("hidden");
+                guest?.classList.remove("md:flex");
                 user?.classList.remove("hidden");
                 user?.classList.add("flex");
+                navResume?.classList.remove("hidden");
+                aboutResume?.classList.remove("hidden");
+                mobileResume?.classList.remove("hidden");
                 const displayName = currentUser.name || (currentUser.email ? currentUser.email.split("@")[0] : "Candidate");
-                const nameEl = document.getElementById("user-display-name");
-                const avatarEl = document.getElementById("user-avatar-initial");
-                if (nameEl) nameEl.textContent = displayName;
-                if (avatarEl) avatarEl.textContent = displayName.charAt(0).toUpperCase();
+                document.getElementById("user-display-name").textContent = displayName;
+                document.getElementById("user-avatar-initial").textContent = displayName.charAt(0).toUpperCase();
                 verifyBadge?.classList.toggle("hidden", Boolean(currentUser.verified));
                 verifyBadge?.classList.toggle("inline-flex", !currentUser.verified);
+                syncMobileDrawerAuth(false);
             } else {
                 guest?.classList.add("hidden");
+                guest?.classList.add("md:flex");
                 user?.classList.add("hidden");
                 user?.classList.remove("flex");
+                navResume?.classList.add("hidden");
+                aboutResume?.classList.add("hidden");
+                mobileResume?.classList.add("hidden");
                 verifyBadge?.classList.add("hidden");
                 verifyBadge?.classList.remove("inline-flex");
+                const isMenuOpen = !document.getElementById("mobile-menu")?.classList.contains("hidden");
+                syncMobileDrawerAuth(isMenuOpen);
             }
         }
 
         // -----------------------------------------------------------------
-        // 9. EMPLOYER ACCOUNT & RECRUITER ADMIN PORTAL
+        // 6. EMPLOYER ACCOUNT & RECRUITER ADMIN PORTAL
         // -----------------------------------------------------------------
         function openEmployerAuthModal(mode = "signup") {
             pendingEmployerEmail = "";
             pendingEmployerCode = "";
-            const emailInput = document.getElementById("emp-auth-email");
-            const codeInput = document.getElementById("emp-verify-code");
-            const heading = document.getElementById("emp-auth-heading");
-            if (emailInput) emailInput.value = "";
-            if (codeInput) codeInput.value = "";
-            if (heading) {
-                heading.textContent = mode === "signin"
-                    ? "Sign in to your employer account to post jobs."
-                    : "Create an employer account or sign in to post jobs.";
-            }
+            document.getElementById("emp-auth-email").value = "";
+            document.getElementById("emp-verify-code").value = "";
+            document.getElementById("emp-auth-heading").textContent = mode === "signin" ? "Sign in to your employer account to post jobs." : "Create an employer account or sign in to post jobs.";
             document.getElementById("emp-code-error")?.classList.add("hidden");
             document.getElementById("emp-auth-step-2")?.classList.add("hidden");
             document.getElementById("emp-auth-step-1")?.classList.remove("hidden");
@@ -1743,158 +1894,78 @@
             document.getElementById("emp-code-error")?.classList.add("hidden");
         }
 
-        function generateEmployerCode() {
-            return String(Math.floor(100000 + Math.random() * 900000));
-        }
+        function generateEmployerCode() { return String(Math.floor(100000 + Math.random() * 900000)); }
 
         function isEmployerBackendAuthorized(account = employerAccount) {
-            return Boolean(
-                account &&
-                account.verified === true &&
-                account.backendAuthorized === true &&
-                account.authorizationStatus === "approved"
-            );
+            return Boolean(account && account.verified === true && account.backendAuthorized === true && account.authorizationStatus === "approved");
         }
 
         async function checkEmployerAuthorizationWithBackend(account) {
-            if (!account || !account.email) {
-                return { authorized: false, status: "unauthenticated", token: null };
-            }
+            if (!account || !account.email) return { authorized: false, status: "unauthenticated", token: null };
             try {
-                // Attempt real backend authorization check when hosted behind an API server.
                 const res = await fetch(`${EMPLOYER_AUTH_ENDPOINT}?email=${encodeURIComponent(account.email)}`, {
                     method: "GET",
-                    headers: {
-                        "Accept": "application/json",
-                        ...(account.authToken ? { "Authorization": `Bearer ${account.authToken}` } : {})
-                    }
+                    headers: { "Accept": "application/json", ...(account.authToken ? { "Authorization": `Bearer ${account.authToken}` } : {}) }
                 });
                 if (res.ok) {
                     const data = await res.json();
                     const authorized = Boolean(data?.authorized || data?.status === "approved");
-                    return {
-                        authorized,
-                        status: authorized ? "approved" : (data?.status || "pending"),
-                        token: data?.token || account.authToken || null
-                    };
+                    return { authorized, status: authorized ? "approved" : (data?.status || "pending"), token: data?.token || account.authToken || null };
                 }
-            } catch {
-                // Fall back to persisted server-issued authorization state in static/preview mode.
-            }
-
+            } catch {}
             const authorized = Boolean(account.backendAuthorized === true && account.authorizationStatus === "approved");
-            return {
-                authorized,
-                status: authorized ? "approved" : (account.authorizationStatus || "pending_review"),
-                token: account.authToken || null
-            };
+            return { authorized, status: authorized ? "approved" : (account.authorizationStatus || "pending_review"), token: account.authToken || null };
         }
 
         async function requestBackendEmployerAuthorization() {
-            if (!employerAccount) {
-                openEmployerAuthModal("signup");
-                return;
-            }
+            if (!employerAccount) { openEmployerAuthModal("signup"); return; }
+            let nextStatus = "pending_review", authorized = false, authToken = employerAccount.authToken || null;
             try {
-                let nextStatus = "pending_review";
-                let authorized = false;
-                let authToken = employerAccount.authToken || null;
-
-                try {
-                    const res = await fetch(`${EMPLOYER_AUTH_ENDPOINT}/request`, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            email: employerAccount.email,
-                            company: employerAccount.company || "",
-                            name: employerAccount.name || ""
-                        })
-                    });
-                    if (res.ok) {
-                        const data = await res.json();
-                        authorized = Boolean(data?.authorized || data?.status === "approved");
-                        nextStatus = authorized ? "approved" : (data?.status || "pending_review");
-                        authToken = data?.token || authToken;
-                    }
-                } catch {
-                    // Static/preview fallback: keep account pending until backend approval is granted.
-                    nextStatus = "pending_review";
-                    authorized = false;
+                const res = await fetch(`${EMPLOYER_AUTH_ENDPOINT}/request`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: employerAccount.email, company: employerAccount.company || "", name: employerAccount.name || "" })
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    authorized = Boolean(data?.authorized || data?.status === "approved");
+                    nextStatus = authorized ? "approved" : (data?.status || "pending_review");
+                    authToken = data?.token || authToken;
                 }
-
-                employerAccount = {
-                    ...employerAccount,
-                    authorizationStatus: nextStatus,
-                    backendAuthorized: authorized,
-                    authToken,
-                    authorizationRequestedAt: new Date().toISOString()
-                };
-                localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
-                updateEmployerUI();
-                showToast(
-                    authorized
-                        ? "Backend authorization approved! You can now post jobs."
-                        : "Authorization request sent to backend. Job posting stays locked until approved.",
-                    authorized ? "success" : "info"
-                );
-            } catch {
-                showToast("Unable to reach authorization service. Try again.", "error");
-            }
+            } catch {}
+            employerAccount = { ...employerAccount, authorizationStatus: nextStatus, backendAuthorized: authorized, authToken, authorizationRequestedAt: new Date().toISOString() };
+            try { localStorage.setItem("rp_employer", JSON.stringify(employerAccount)); } catch {}
+            updateEmployerUI();
+            showToast(authorized ? "Backend authorization approved! You can now post jobs." : "Authorization request sent. Job posting stays locked until approved.", authorized ? "success" : "info");
         }
 
         async function refreshEmployerAuthorizationFromBackend() {
-            if (!employerAccount) {
-                openEmployerAuthModal("signin");
-                return;
-            }
+            if (!employerAccount) { openEmployerAuthModal("signin"); return; }
             const result = await checkEmployerAuthorizationWithBackend(employerAccount);
-            employerAccount = {
-                ...employerAccount,
-                authorizationStatus: result.status,
-                backendAuthorized: result.authorized,
-                authToken: result.token || employerAccount.authToken || null
-            };
-            localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
+            employerAccount = { ...employerAccount, authorizationStatus: result.status, backendAuthorized: result.authorized, authToken: result.token || employerAccount.authToken || null };
+            try { localStorage.setItem("rp_employer", JSON.stringify(employerAccount)); } catch {}
             updateEmployerUI();
-            showToast(
-                result.authorized
-                    ? "Backend authorization verified. Posting is enabled."
-                    : "Still awaiting backend authorization from an administrator.",
-                result.authorized ? "success" : "info"
-            );
+            showToast(result.authorized ? "Backend authorization verified. Posting is enabled." : "Still awaiting backend authorization.", result.authorized ? "success" : "info");
         }
 
         async function handleEmployerSocialAuth(provider) {
-            const email = employerAccount?.email || `employer.${provider.toLowerCase()}@company.com`;
-            const company = employerAccount?.company || `${provider} Verified Employer`;
             const baseAccount = {
                 ...(employerAccount || {}),
-                email,
-                company,
+                email: employerAccount?.email || `employer.${provider.toLowerCase()}@company.com`,
+                company: employerAccount?.company || `${provider} Verified Employer`,
                 name: employerAccount?.name || "Hiring Manager",
                 provider,
                 verified: true
             };
             const authCheck = await checkEmployerAuthorizationWithBackend(baseAccount);
-            employerAccount = {
-                ...baseAccount,
-                authorizationStatus: authCheck.status,
-                backendAuthorized: authCheck.authorized,
-                authToken: authCheck.token
-            };
+            employerAccount = { ...baseAccount, authorizationStatus: authCheck.status, backendAuthorized: authCheck.authorized, authToken: authCheck.token };
             isRecruiterUnlocked = authCheck.authorized;
-            localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
+            try { localStorage.setItem("rp_employer", JSON.stringify(employerAccount)); } catch {}
             updateEmployerUI();
             renderEmployerJobsList();
             closeModal("employer-auth-modal");
-            if (authCheck.authorized) {
-                openModal("recruiter-dashboard-modal");
-                switchAdminTab("post");
-                showToast(`Signed in with ${provider}. Backend authorization verified!`, "success");
-            } else {
-                openEmployerProfileModal();
-                showToast(`Signed in with ${provider}. Backend authorization is pending before you can post jobs.`, "info");
-            }
+            if (authCheck.authorized) { openModal("recruiter-dashboard-modal"); switchAdminTab("post"); }
+            else { openEmployerProfileModal(); showToast(`Signed in with ${provider}. Backend authorization is pending.`, "info"); }
         }
 
         function handleEmployerEmailContinue(e) {
@@ -1903,10 +1974,8 @@
             if (!email) return;
             pendingEmployerEmail = email;
             pendingEmployerCode = generateEmployerCode();
-            const display = document.getElementById("emp-auth-email-display");
-            if (display) display.textContent = email;
-            const codeInput = document.getElementById("emp-verify-code");
-            if (codeInput) codeInput.value = "";
+            document.getElementById("emp-auth-email-display").textContent = email;
+            document.getElementById("emp-verify-code").value = "";
             document.getElementById("emp-code-error")?.classList.add("hidden");
             document.getElementById("emp-auth-step-1")?.classList.add("hidden");
             document.getElementById("emp-auth-step-2")?.classList.remove("hidden");
@@ -1924,10 +1993,7 @@
             e.preventDefault();
             const entered = (document.getElementById("emp-verify-code")?.value || "").trim();
             const errorEl = document.getElementById("emp-code-error");
-            if (!pendingEmployerCode || entered !== pendingEmployerCode) {
-                errorEl?.classList.remove("hidden");
-                return;
-            }
+            if (!pendingEmployerCode || entered !== pendingEmployerCode) { errorEl?.classList.remove("hidden"); return; }
             errorEl?.classList.add("hidden");
             const companyFromEmail = pendingEmployerEmail.split("@")[1]?.split(".")[0] || "Remote Company";
             const baseAccount = {
@@ -1938,97 +2004,55 @@
                 verified: true
             };
             const authCheck = await checkEmployerAuthorizationWithBackend(baseAccount);
-            employerAccount = {
-                ...baseAccount,
-                authorizationStatus: authCheck.status,
-                backendAuthorized: authCheck.authorized,
-                authToken: authCheck.token
-            };
+            employerAccount = { ...baseAccount, authorizationStatus: authCheck.status, backendAuthorized: authCheck.authorized, authToken: authCheck.token };
             isRecruiterUnlocked = authCheck.authorized;
-            localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
+            try { localStorage.setItem("rp_employer", JSON.stringify(employerAccount)); } catch {}
             updateEmployerUI();
             renderEmployerJobsList();
             closeModal("employer-auth-modal");
-            if (authCheck.authorized) {
-                openModal("recruiter-dashboard-modal");
-                switchAdminTab("post");
-                showToast("Employer account authorized! Ready to post a job.", "success");
-            } else {
-                openEmployerProfileModal();
-                showToast("Email verified! Complete your profile; backend authorization is required before posting jobs.", "info");
-            }
+            if (authCheck.authorized) { openModal("recruiter-dashboard-modal"); switchAdminTab("post"); }
+            else { openEmployerProfileModal(); showToast("Email verified! Complete your profile to request authorization.", "info"); }
         }
 
-        function switchEmployerToJobSeeker() {
-            closeModal("employer-auth-modal");
-            showJobSeekerView();
-        }
+        function switchEmployerToJobSeeker() { closeModal("employer-auth-modal"); showJobSeekerView(); }
 
         function handleEmployerSignOut() {
-            employerAccount = null;
-            superAdminSession = null;
-            pendingEmployerEmail = "";
-            pendingEmployerCode = "";
-            isRecruiterUnlocked = false;
-            localStorage.removeItem("rp_employer");
-            sessionStorage.removeItem("rp_super_admin");
-            closeModal("recruiter-dashboard-modal");
-            closeModal("employer-profile-modal");
-            closeModal("super-admin-modal");
+            employerAccount = null; superAdminSession = null; pendingEmployerEmail = ""; pendingEmployerCode = ""; isRecruiterUnlocked = false;
+            try { localStorage.removeItem("rp_employer"); sessionStorage.removeItem("rp_super_admin"); } catch {}
+            closeAllTopOverlays();
             updateEmployerUI();
             renderEmployerJobsList();
             showToast("Signed out of employer account.", "info");
         }
 
-        function isYoungtmSuperAdmin() {
-            return Boolean(
-                superAdminSession &&
-                superAdminSession.username === SUPER_ADMIN_ACCOUNT &&
-                superAdminSession.authenticated === true
-            );
-        }
-
-        function openSuperAdminModal() {
-            const userInput = document.getElementById("super-admin-user");
-            const passInput = document.getElementById("super-admin-pass");
-            if (userInput) userInput.value = superAdminSession?.username || "";
-            if (passInput) passInput.value = "";
-            openModal("super-admin-modal");
-        }
+        function isYoungtmSuperAdmin() { return Boolean(superAdminSession && superAdminSession.username === SUPER_ADMIN_ACCOUNT && superAdminSession.authenticated === true); }
+        function openSuperAdminModal() { document.getElementById("super-admin-user").value = superAdminSession?.username || ""; document.getElementById("super-admin-pass").value = ""; openModal("super-admin-modal"); }
 
         function handleSuperAdminSignIn(e) {
             e.preventDefault();
-            const username = (document.getElementById("super-admin-user")?.value || "").trim();
-            const password = document.getElementById("super-admin-pass")?.value || "";
+            const username = document.getElementById("super-admin-user").value.trim();
+            const password = document.getElementById("super-admin-pass").value;
             if (username !== SUPER_ADMIN_ACCOUNT || password !== SUPER_ADMIN_PASSWORD) {
-                showToast("Access denied. Only Youngtm with the valid password can edit other jobs.", "error");
+                showToast("Access denied. Invalid Youngtm credentials.", "error");
                 return;
             }
-            superAdminSession = {
-                username: SUPER_ADMIN_ACCOUNT,
-                authenticated: true,
-                signedInAt: Date.now()
-            };
-            sessionStorage.setItem("rp_super_admin", JSON.stringify(superAdminSession));
+            superAdminSession = { username: SUPER_ADMIN_ACCOUNT, authenticated: true, signedInAt: Date.now() };
+            try { sessionStorage.setItem("rp_super_admin", JSON.stringify(superAdminSession)); } catch {}
             closeModal("super-admin-modal");
             renderEmployerJobsList();
-            showToast("Youngtm admin override unlocked for editing other jobs.", "success");
+            showToast("Youngtm admin override unlocked.", "success");
         }
 
         async function handlePostJobClick() {
-            if (!employerAccount) {
-                openEmployerAuthModal("signup");
-                return;
-            }
+            if (!employerAccount) { openEmployerAuthModal("signup"); return; }
             const authCheck = await checkEmployerAuthorizationWithBackend(employerAccount);
             employerAccount.backendAuthorized = authCheck.authorized;
             employerAccount.authorizationStatus = authCheck.status;
             isRecruiterUnlocked = authCheck.authorized;
-            localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
+            try { localStorage.setItem("rp_employer", JSON.stringify(employerAccount)); } catch {}
             updateEmployerUI();
-
             if (!authCheck.authorized) {
-                showToast("Backend authorization required before you can post jobs. Request approval in your employer profile.", "error");
+                showToast("Backend authorization required before posting jobs.", "error");
                 openEmployerProfileModal();
                 return;
             }
@@ -2038,46 +2062,21 @@
         }
 
         function resetPostJobForm() {
-            const form = document.getElementById("admin-panel-post");
-            if (form) form.reset();
-            const idInput = document.getElementById("post-job-id");
-            if (idInput) idInput.value = "";
+            document.getElementById("admin-panel-post")?.reset();
+            document.getElementById("post-job-id").value = "";
             const submitBtn = document.getElementById("post-submit-btn");
             if (submitBtn) submitBtn.textContent = "Publish Job";
-            const tabBtn = document.getElementById("admin-tab-post");
-            if (tabBtn) tabBtn.textContent = "Post a Job";
-            const postCompanyInput = document.getElementById("post-company");
-            if (postCompanyInput && employerAccount?.company) {
-                postCompanyInput.value = employerAccount.company;
-            }
+            document.getElementById("admin-tab-post").textContent = "Post a Job";
+            if (employerAccount?.company) document.getElementById("post-company").value = employerAccount.company;
             const authorized = isEmployerBackendAuthorized();
             document.getElementById("post-job-auth-notice")?.classList.toggle("hidden", authorized);
             if (submitBtn) submitBtn.disabled = !authorized;
         }
 
         async function openEditJobModal(jobId) {
-            if (!employerAccount) {
-                openEmployerAuthModal("signin");
-                return;
-            }
-            const authCheck = await checkEmployerAuthorizationWithBackend(employerAccount);
-            employerAccount.backendAuthorized = authCheck.authorized;
-            employerAccount.authorizationStatus = authCheck.status;
-            isRecruiterUnlocked = authCheck.authorized;
-            localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
-            updateEmployerUI();
-
-            if (!authCheck.authorized) {
-                showToast("Backend authorization required before editing posted jobs.", "error");
-                openEmployerProfileModal();
-                return;
-            }
+            if (!employerAccount) { openEmployerAuthModal("signin"); return; }
             const job = jobs.find(j => j.id === jobId);
-            if (!job) return;
-            if (!canEmployerManageJob(job)) {
-                showToast("You can only edit job listings belonging to your company.", "error");
-                return;
-            }
+            if (!job || !canEmployerManageJob(job)) { showToast("You can only edit listings belonging to your company.", "error"); return; }
             document.getElementById("post-job-id").value = job.id;
             document.getElementById("post-title").value = job.title || "";
             document.getElementById("post-company").value = job.company || "";
@@ -2085,17 +2084,12 @@
             document.getElementById("post-region").value = job.region || "all";
             document.getElementById("post-salary").value = job.salary || "";
             document.getElementById("post-description").value = job.description || "";
-            const applyUrlInput = document.getElementById("post-apply-url");
-            if (applyUrlInput) applyUrlInput.value = job.applyUrl || "";
+            document.getElementById("post-apply-url").value = job.applyUrl || "";
             document.getElementById("post-urgent").checked = Boolean(job.urgent);
             const submitBtn = document.getElementById("post-submit-btn");
-            if (submitBtn) {
-                submitBtn.textContent = "Save Changes";
-                submitBtn.disabled = false;
-            }
+            if (submitBtn) { submitBtn.textContent = "Save Changes"; submitBtn.disabled = false; }
             document.getElementById("post-job-auth-notice")?.classList.add("hidden");
-            const tabBtn = document.getElementById("admin-tab-post");
-            if (tabBtn) tabBtn.textContent = "Edit Job";
+            document.getElementById("admin-tab-post").textContent = "Edit Job";
             openModal("recruiter-dashboard-modal");
             switchAdminTab("post");
         }
@@ -2113,41 +2107,27 @@
             if (employerAccount) {
                 const authorized = isEmployerBackendAuthorized();
                 isRecruiterUnlocked = authorized;
-                profileBtn?.classList.remove("hidden");
-                profileBtn?.classList.add("flex");
+                profileBtn?.classList.remove("hidden"); profileBtn?.classList.add("flex");
                 heroProfileBtn?.classList.remove("hidden");
                 cardProfileBtn?.classList.remove("hidden");
                 signOutBtn?.classList.remove("hidden");
                 signInBtn?.classList.add("hidden");
                 const label = employerAccount.company || employerAccount.email || "Employer Profile";
-                const companyEl = document.getElementById("emp-nav-company");
-                const avatarEl = document.getElementById("emp-nav-avatar");
-                if (companyEl) companyEl.textContent = label;
-                if (avatarEl) avatarEl.textContent = label.charAt(0).toUpperCase();
+                document.getElementById("emp-nav-company").textContent = label;
+                document.getElementById("emp-nav-avatar").textContent = label.charAt(0).toUpperCase();
                 if (authBadge) {
                     authBadge.textContent = authorized ? "Authorized" : "Pending Auth";
                     authBadge.className = authorized
                         ? "hidden sm:inline text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/40"
                         : "hidden sm:inline text-[10px] px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/40";
                 }
-                if (statusBanner) {
-                    statusBanner.classList.toggle("hidden", authorized);
-                    if (statusText) {
-                        statusText.textContent = employerAccount.authorizationStatus === "pending_review"
-                            ? "Backend authorization request is pending admin review. Job posting is locked until approved."
-                            : "Your employer account requires backend authorization before you can post jobs.";
-                    }
-                }
-                const postCompanyInput = document.getElementById("post-company");
-                if (postCompanyInput && !postCompanyInput.value && employerAccount.company) {
-                    postCompanyInput.value = employerAccount.company;
-                }
+                statusBanner?.classList.toggle("hidden", authorized);
+                if (statusText) statusText.textContent = employerAccount.authorizationStatus === "pending_review" ? "Backend authorization request is pending admin review." : "Your employer account requires backend authorization before you can post jobs.";
                 document.getElementById("post-job-auth-notice")?.classList.toggle("hidden", authorized);
                 const submitBtn = document.getElementById("post-submit-btn");
                 if (submitBtn) submitBtn.disabled = !authorized;
             } else {
-                profileBtn?.classList.add("hidden");
-                profileBtn?.classList.remove("flex");
+                profileBtn?.classList.add("hidden"); profileBtn?.classList.remove("flex");
                 heroProfileBtn?.classList.add("hidden");
                 cardProfileBtn?.classList.add("hidden");
                 signOutBtn?.classList.add("hidden");
@@ -2156,103 +2136,16 @@
             }
         }
 
-        function openEditJobModal(jobId) {
-            if (!employerAccount) {
-                openEmployerAuthModal("signin");
-                return;
-            }
-            const job = jobs.find(j => j.id === jobId);
-            if (!job) return;
-            document.getElementById("post-job-id").value = job.id;
-            document.getElementById("post-title").value = job.title || "";
-            document.getElementById("post-company").value = job.company || "";
-            document.getElementById("post-category").value = job.category || "Engineering";
-            document.getElementById("post-region").value = job.region || "all";
-            document.getElementById("post-salary").value = job.salary || "";
-            document.getElementById("post-description").value = job.description || "";
-            const applyUrlInput = document.getElementById("post-apply-url");
-            if (applyUrlInput) applyUrlInput.value = job.applyUrl || "";
-            document.getElementById("post-urgent").checked = Boolean(job.urgent);
-            const submitBtn = document.getElementById("post-submit-btn");
-            if (submitBtn) submitBtn.textContent = "Save Changes";
-            const tabBtn = document.getElementById("admin-tab-post");
-            if (tabBtn) tabBtn.textContent = "Edit Job";
-            openModal("recruiter-dashboard-modal");
-            switchAdminTab("post");
-        }
-
-        function updateEmployerUI() {
-            const profileBtn = document.getElementById("emp-nav-profile-btn");
-            const heroProfileBtn = document.getElementById("emp-hero-profile-btn");
-            const cardProfileBtn = document.getElementById("emp-card-profile-btn");
-            const signOutBtn = document.getElementById("emp-nav-signout-btn");
-            const signInBtn = document.getElementById("emp-nav-signin-btn");
-            if (employerAccount) {
-                profileBtn?.classList.remove("hidden");
-                profileBtn?.classList.add("flex");
-                heroProfileBtn?.classList.remove("hidden");
-                cardProfileBtn?.classList.remove("hidden");
-                signOutBtn?.classList.remove("hidden");
-                signInBtn?.classList.add("hidden");
-                const label = employerAccount.company || employerAccount.email || "Employer Profile";
-                const companyEl = document.getElementById("emp-nav-company");
-                const avatarEl = document.getElementById("emp-nav-avatar");
-                if (companyEl) companyEl.textContent = label;
-                if (avatarEl) avatarEl.textContent = label.charAt(0).toUpperCase();
-                const postCompanyInput = document.getElementById("post-company");
-                if (postCompanyInput && !postCompanyInput.value && employerAccount.company) {
-                    postCompanyInput.value = employerAccount.company;
-                }
-            } else {
-                profileBtn?.classList.add("hidden");
-                profileBtn?.classList.remove("flex");
-                heroProfileBtn?.classList.add("hidden");
-                cardProfileBtn?.classList.add("hidden");
-                signOutBtn?.classList.add("hidden");
-                signInBtn?.classList.remove("hidden");
-            }
-        }
-
         function switchAdminTab(tab) {
-            const panels = {
-                post: document.getElementById("admin-panel-post"),
-                inbox: document.getElementById("admin-panel-inbox"),
-                settings: document.getElementById("admin-panel-settings")
-            };
-            const tabs = {
-                post: document.getElementById("admin-tab-post"),
-                inbox: document.getElementById("admin-tab-inbox"),
-                settings: document.getElementById("admin-tab-settings")
-            };
-
-            Object.keys(panels).forEach(key => {
-                panels[key]?.classList.toggle("hidden", key !== tab);
-                if (tabs[key]) {
-                    const active = key === tab;
-                    tabs[key].className = active
-                        ? "py-3 border-b-2 border-[#00A8D6] text-[#0F294A]"
-                        : "py-3 border-b-2 border-transparent text-slate-500 hover:text-[#0F294A]";
-                }
-            });
+            document.getElementById("admin-panel-post")?.classList.toggle("hidden", tab !== "post");
+            document.getElementById("admin-panel-inbox")?.classList.toggle("hidden", tab !== "inbox");
+            document.getElementById("admin-tab-post").className = tab === "post" ? "py-3 border-b-2 border-[#00A8D6] text-[#0F294A]" : "py-3 border-b-2 border-transparent text-slate-500 hover:text-[#0F294A]";
+            document.getElementById("admin-tab-inbox").className = tab === "inbox" ? "py-3 border-b-2 border-[#00A8D6] text-[#0F294A]" : "py-3 border-b-2 border-transparent text-slate-500 hover:text-[#0F294A]";
             if (tab === "inbox") renderApplicationsInbox();
         }
 
         async function openApplicationsDashboard() {
-            if (!employerAccount) {
-                openEmployerAuthModal("signin");
-                return;
-            }
-            const authCheck = await checkEmployerAuthorizationWithBackend(employerAccount);
-            employerAccount.backendAuthorized = authCheck.authorized;
-            employerAccount.authorizationStatus = authCheck.status;
-            isRecruiterUnlocked = authCheck.authorized;
-            localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
-            updateEmployerUI();
-            if (!authCheck.authorized) {
-                showToast("Backend authorization is required to access the Applications Inbox.", "error");
-                openEmployerProfileModal();
-                return;
-            }
+            if (!employerAccount) { openEmployerAuthModal("signin"); return; }
             openModal("recruiter-dashboard-modal");
             switchAdminTab("inbox");
         }
@@ -2272,7 +2165,6 @@
                     </div>
                     <p class="font-semibold text-[#00A8D6]">${app.jobTitle}</p>
                     <p class="text-slate-600">${app.email}${app.location ? ` &bull; ${app.location}` : ""}</p>
-                    ${app.portfolio ? `<p><a href="${app.portfolio}" target="_blank" rel="noopener noreferrer" class="text-[#0F294A] underline">${app.portfolio}</a></p>` : ""}
                     ${app.resumeName ? `<p class="text-emerald-700 font-semibold"><i class="fa-solid fa-file-pdf mr-1"></i>${app.resumeName}</p>` : ""}
                     ${app.note ? `<p class="text-slate-600 bg-white border border-slate-200 rounded-lg p-2.5 mt-1">${app.note}</p>` : ""}
                 </div>
@@ -2281,112 +2173,40 @@
 
         async function handlePostJob(e) {
             e.preventDefault();
-            if (!employerAccount) {
-                openEmployerAuthModal("signin");
+            if (!employerAccount || !isEmployerBackendAuthorized()) {
+                showToast("Blocked: employer backend authorization required.", "error");
                 return;
             }
-            const authCheck = await checkEmployerAuthorizationWithBackend(employerAccount);
-            employerAccount.backendAuthorized = authCheck.authorized;
-            employerAccount.authorizationStatus = authCheck.status;
-            isRecruiterUnlocked = authCheck.authorized;
-            localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
-            updateEmployerUI();
-
-            if (!authCheck.authorized) {
-                showToast("Blocked: your employer account has not been authorized by the backend.", "error");
-                return;
-            }
-
-            const editingId = document.getElementById("post-job-id")?.value.trim() || "";
+            const editingId = document.getElementById("post-job-id").value.trim();
             const title = document.getElementById("post-title").value.trim();
             const company = document.getElementById("post-company").value.trim();
             const category = document.getElementById("post-category").value;
             const region = document.getElementById("post-region").value;
             const salary = document.getElementById("post-salary").value.trim();
             const description = document.getElementById("post-description").value.trim();
-            const applyUrl = document.getElementById("post-apply-url")?.value.trim() || "";
+            const applyUrl = document.getElementById("post-apply-url").value.trim();
             const urgent = document.getElementById("post-urgent").checked;
-
-            const regionLabels = {
-                all: "Remote — Anywhere",
-                us: "Remote — United States",
-                americas: "Remote — Americas",
-                europe: "Remote — Europe",
-                africa: "Remote — Africa",
-                asia: "Remote — Asia & Middle East"
-            };
-
-            const numericMatch = salary.match(/(\d[\d,]*)/g);
-            let salaryNum = 0;
-            if (numericMatch && numericMatch.length) {
-                const raw = parseInt(numericMatch[numericMatch.length - 1].replace(/,/g, ""), 10);
-                salaryNum = /k/i.test(salary) ? raw * 1000 : raw;
-            }
+            const regionLabels = { all: "Remote — Anywhere", us: "Remote — United States", americas: "Remote — Americas", europe: "Remote — Europe", africa: "Remote — Africa", asia: "Remote — Asia & Middle East" };
+            const match = salary.match(/(\d[\d,]*)/g);
+            const salaryNum = match ? (parseInt(match[match.length - 1].replace(/,/g, ""), 10) * (/k/i.test(salary) ? 1000 : 1)) : 0;
 
             if (editingId) {
                 const idx = jobs.findIndex(j => j.id === editingId);
-                if (idx !== -1) {
-                    if (!canEmployerManageJob(jobs[idx])) {
-                        showToast("Blocked: you can only update job listings belonging to your company.", "error");
-                        return;
-                    }
-                    jobs[idx] = {
-                        ...jobs[idx],
-                        title,
-                        company,
-                        ownerEmail: jobs[idx].ownerEmail || employerAccount.email || "",
-                        region,
-                        locationLabel: regionLabels[region] || "Remote — Anywhere",
-                        category,
-                        salary,
-                        salaryNum,
-                        urgent,
-                        description,
-                        applyUrl
-                    };
-                }
-                localStorage.setItem("rp_jobs", JSON.stringify(jobs));
-                resetPostJobForm();
-                closeModal("recruiter-dashboard-modal");
-                renderJobs();
-                renderEmployerJobsList();
+                if (idx !== -1) jobs[idx] = { ...jobs[idx], title, company, region, locationLabel: regionLabels[region] || "Remote — Anywhere", category, salary, salaryNum, urgent, description, applyUrl };
                 showToast("Job listing updated!", "success");
-                return;
+            } else {
+                jobs.unshift({ id: "job-" + Date.now(), title, company, ownerEmail: employerAccount.email || "", region, locationLabel: regionLabels[region] || "Remote — Anywhere", category, salary, salaryNum, type: "Full-time", postedAt: "Just now", timestamp: Date.now(), urgent, description, applyUrl, requirements: [] });
+                showToast("Job posted live on the home page!", "success");
             }
-
-            const newJob = {
-                id: "job-" + Date.now(),
-                title,
-                company,
-                ownerEmail: employerAccount.email || "",
-                region,
-                locationLabel: regionLabels[region] || "Remote — Anywhere",
-                category,
-                salary,
-                salaryNum,
-                type: "Full-time",
-                postedAt: "Just now",
-                timestamp: Date.now(),
-                urgent,
-                description,
-                applyUrl,
-                requirements: []
-            };
-
-            jobs.unshift(newJob);
-            localStorage.setItem("rp_jobs", JSON.stringify(jobs));
+            try { localStorage.setItem("rp_jobs", JSON.stringify(jobs)); } catch {}
             resetPostJobForm();
             closeModal("recruiter-dashboard-modal");
             renderJobs();
             renderEmployerJobsList();
-            showToast("Job posted live on the home page!", "success");
         }
 
         function openEmployerProfileModal() {
-            if (!employerAccount) {
-                openEmployerAuthModal("signup");
-                return;
-            }
+            if (!employerAccount) { openEmployerAuthModal("signup"); return; }
             document.getElementById("emp-prof-company").value = employerAccount.company || "";
             document.getElementById("emp-prof-name").value = employerAccount.name || "";
             document.getElementById("emp-prof-email").value = employerAccount.email || "";
@@ -2397,15 +2217,8 @@
 
         function saveEmployerProfile(e) {
             e.preventDefault();
-            employerAccount = {
-                ...(employerAccount || {}),
-                company: document.getElementById("emp-prof-company").value.trim(),
-                name: document.getElementById("emp-prof-name").value.trim(),
-                email: document.getElementById("emp-prof-email").value.trim(),
-                website: document.getElementById("emp-prof-website").value.trim(),
-                about: document.getElementById("emp-prof-about").value.trim()
-            };
-            localStorage.setItem("rp_employer", JSON.stringify(employerAccount));
+            employerAccount = { ...(employerAccount || {}), company: document.getElementById("emp-prof-company").value.trim(), name: document.getElementById("emp-prof-name").value.trim(), email: document.getElementById("emp-prof-email").value.trim(), website: document.getElementById("emp-prof-website").value.trim(), about: document.getElementById("emp-prof-about").value.trim() };
+            try { localStorage.setItem("rp_employer", JSON.stringify(employerAccount)); } catch {}
             updateEmployerUI();
             closeModal("employer-profile-modal");
             showToast("Employer profile saved!", "success");
@@ -2417,23 +2230,13 @@
             if (!employerAccount) return false;
             const empCompany = (employerAccount.company || "").trim().toLowerCase();
             const jobCompany = (job.company || "").trim().toLowerCase();
-            if (!empCompany || !jobCompany) return false;
-            const companyMatches = empCompany === jobCompany;
-            if (!companyMatches) return false;
-            if (job.ownerEmail && employerAccount.email) {
-                return job.ownerEmail.trim().toLowerCase() === employerAccount.email.trim().toLowerCase();
-            }
-            return true;
+            return Boolean(empCompany && jobCompany && empCompany === jobCompany);
         }
 
         function renderEmployerJobsList() {
             const container = document.getElementById("employer-jobs-list");
             if (!container) return;
             const displayJobs = jobs.slice(0, 6);
-            if (displayJobs.length === 0) {
-                container.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400">No jobs posted yet. Click "Post Job Now" to publish your first listing.</div>`;
-                return;
-            }
             container.innerHTML = displayJobs.map(job => `
                 <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50 flex flex-col justify-between gap-2">
                     <div>
@@ -2447,42 +2250,18 @@
                         <span class="font-bold text-emerald-700">${job.salary}</span>
                         <div class="flex items-center gap-2.5">
                             <span class="text-slate-400">${job.postedAt}</span>
-                            ${canEmployerManageJob(job) ? `<button type="button" onclick="openEditJobModal('${job.id}')" class="font-bold text-[#00A8D6] hover:text-[#0F294A] transition">
-                                <i class="fa-solid fa-pen-to-square mr-1"></i>Edit
-                            </button>` : ""}
+                            ${canEmployerManageJob(job) ? `<button type="button" onclick="openEditJobModal('${job.id}')" class="font-bold text-[#00A8D6] hover:text-[#0F294A] transition"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>` : ""}
                         </div>
                     </div>
                 </div>
             `).join("");
         }
 
-        function savePlatformSettings(e) {
-            e.preventDefault();
-            const brand = document.getElementById("settings-brand").value.trim() || "RemotePath";
-            const email = document.getElementById("settings-email").value.trim() || "support@remotepath.io";
-            supportEmailAddress = email;
-            const brandEl = document.getElementById("brand-name-display");
-            const footerBrandEl = document.getElementById("footer-brand-name");
-            if (brandEl) brandEl.textContent = brand;
-            if (footerBrandEl) footerBrandEl.textContent = brand;
-            closeModal("recruiter-dashboard-modal");
-            showToast("Branding settings saved!", "success");
-        }
-
         // -----------------------------------------------------------------
-        // 10. CONTACT & SUPPORT MODAL
+        // 7. CONTACT & SUPPORT MODAL
         // -----------------------------------------------------------------
-        function openSupportModal() {
-            openModal("support-modal");
-        }
-
-        function handleSupportSubmit(e) {
-            e.preventDefault();
-            e.target.reset();
-            closeModal("support-modal");
-            showToast("Support message sent! We'll reply shortly.", "success");
-        }
-
+        function openSupportModal() { openModal("support-modal"); }
+        function handleSupportSubmit(e) { e.preventDefault(); e.target.reset(); closeModal("support-modal"); showToast("Support message sent! We'll reply shortly.", "success"); }
         function copySupportEmail() {
             const temp = document.createElement("input");
             temp.value = supportEmailAddress;
@@ -2494,28 +2273,18 @@
         }
 
         // -----------------------------------------------------------------
-        // 11. BOOT APP
+        // 8. BOOT APP
         // -----------------------------------------------------------------
-        window.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") closeAllTopOverlays();
-        });
-
-        document.addEventListener("click", (e) => {
-            const target = e.target;
-            if (target && target.id === "mobile-job-sheet") {
-                closeMobileJobSheet();
-            }
-        });
+        window.addEventListener("keydown", e => { if (e.key === "Escape") closeAllTopOverlays(); });
+        document.addEventListener("click", e => { if (e.target && e.target.id === "mobile-job-sheet") closeMobileJobSheet(); });
 
         window.addEventListener("DOMContentLoaded", () => {
-            if (!Array.isArray(jobs) || jobs.length === 0) {
-                jobs = [...defaultJobs];
-                localStorage.setItem("rp_jobs", JSON.stringify(jobs));
-            }
-            const footerYearEl = document.getElementById("footer-year");
-            if (footerYearEl) {
-                footerYearEl.textContent = new Date().getFullYear();
-            }
+            const year = new Date().getFullYear();
+            const fYear = document.getElementById("footer-year");
+            const aYear = document.getElementById("about-footer-year");
+            if (fYear) fYear.textContent = year;
+            if (aYear) aYear.textContent = year;
+            initImageFallbacks();
             bindLocationPicker("cand-location", "cand-location-suggestions");
             bindLocationPicker("apply-location", "apply-location-suggestions");
             updateAuthUI();
